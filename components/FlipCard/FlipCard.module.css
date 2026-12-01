@@ -1,0 +1,103 @@
+.carte {
+  display: block;
+  width: 100%;
+  perspective: 1000px;
+  height: 260px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Couche 1 : l'inclinaison selon la souris */
+.inclinaison {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.2s ease-out;
+}
+
+/* Couche 2 : le retournement recto / verso */
+.interieur {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+}
+
+.retournee {
+  transform: rotateY(180deg);
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1.5rem;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  border: 1px solid var(--bordure);
+}
+
+.recto {
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: var(--blanc);
+  color: var(--vert-fonce);
+  border-top: 6px solid var(--orange);
+}
+
+.verso {
+  justify-content: center;
+  background: var(--vert);
+  color: var(--blanc);
+  border-color: var(--vert);
+  transform: rotateY(180deg);
+  font-size: 0.97rem;
+}
+
+.titre {
+  font-family: var(--police-titre), Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.initiales {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  background: var(--orange-fonce);
+  color: var(--blanc);
+  font-family: var(--police-titre), Georgia, serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inclinaison {
+    transform: none;
+    transition: none;
+  }
+
+  .interieur {
+    transition: none;
+  }
+}

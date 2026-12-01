@@ -1,0 +1,45 @@
+.page {
+  display: grid;
+  gap: 3rem;
+}
+
+.infos {
+  align-self: start;
+  padding: 1.75rem;
+  background: var(--fond-doux);
+  border-top: 6px solid var(--orange);
+}
+
+.infos ul {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.infos li {
+  display: flex;
+  gap: 0.9rem;
+}
+
+.infos svg {
+  flex: none;
+  margin-top: 0.2rem;
+  color: var(--orange-fonce);
+  font-size: 1.4rem;
+}
+
+.infos span {
+  display: grid;
+}
+
+.infos strong {
+  color: var(--vert-fonce);
+}
+
+@media (min-width: 900px) {
+  .page {
+    grid-template-columns: 1fr 1.6fr;
+  }
+}

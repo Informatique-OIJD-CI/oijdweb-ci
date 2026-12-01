@@ -1,0 +1,109 @@
+.entete {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--blanc);
+}
+
+.barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+}
+
+.marque {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--police-titre), Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--texte);
+  text-decoration: none;
+}
+
+.menu {
+  display: none;
+  position: absolute;
+  top: 68px;
+  left: 0;
+  right: 0;
+  flex-direction: column;
+  background: var(--blanc);
+  border-bottom: 1px solid var(--bordure);
+  padding: 0.5rem 1rem 1rem;
+}
+
+.menuOuvert {
+  display: flex;
+}
+
+.menu a {
+  padding: 0.6rem 0;
+  color: var(--texte);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  color: var(--orange-fonce);
+}
+
+.menu a.actif {
+  color: var(--vert-fonce);
+  box-shadow: inset 0 -3px 0 var(--orange);
+}
+
+.burger {
+  background: none;
+  border: 0;
+  padding: 0.5rem;
+  color: var(--texte);
+  cursor: pointer;
+}
+
+/* Bande aux couleurs du drapeau : orange, blanc, vert */
+.ruban {
+  height: 6px;
+  background: linear-gradient(
+    to right,
+    var(--orange) 0 33.33%,
+    var(--blanc) 33.33% 66.66%,
+    var(--vert) 66.66% 100%
+  );
+  border-bottom: 1px solid var(--bordure);
+}
+
+/* Nom de l'organisation sur deux lignes */
+.nom {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.nom strong {
+  font-size: 1.5rem;
+}
+
+.nom small {
+  font-family: var(--police-texte), system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--texte-doux);
+}
+
+@media (min-width: 1000px) {
+  .burger {
+    display: none;
+  }
+
+  .menu {
+    display: flex;
+    position: static;
+    flex-direction: row;
+    gap: 1.25rem;
+    border: 0;
+    padding: 0;
+  }
+}

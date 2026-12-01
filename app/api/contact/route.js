@@ -1,0 +1,102 @@
+// Reçoit les formulaires du site et les transmet à l'équipe de l'OIJD
+// (Telegram, Discord, WhatsApp ou e-mail : voir lib/notifier.js et .env.example).
+import { NextResponse } from 'next/server'
+import { formulaires } from '@/data/formulaires'
+import { site } from '@/data/site'
+import { peutEnvoyer } from '@/lib/envois'
+import { canalDisponible, envoyerNotification } from '@/lib/notifier'
+
+export const runtime = 'nodejs'
+
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+
+function repondre(corps, statut = 200) {
+  return NextResponse.json(corps, { status: statut })
+}
+
+// Retire les caractères de contrôle. Les sauts de ligne ne sont gardés que dans les zones de texte.
+function nettoyer(valeur, multiligne) {
+  let texte = String(valeur ?? '')
+    .replace(/\r\n/g, '\n')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+  if (!multiligne) texte = texte.replace(/\s+/g, ' ')
+  return texte.trim()
+}
+
+export async function POST(request) {
+  // 1. La requête doit venir de notre propre site.
+  const origine = request.headers.get('origin')
+  const hote = request.headers.get('host')
+  try {
+    if (!origine || new URL(origine).host !== hote) return repondre({ message: 'Requête refusée.' }, 403)
+  } catch {
+    return repondre({ message: 'Requête refusée.' }, 403)
+  }
+
+  // 2. Lecture du contenu, avec une taille maximale.
+  let corps
+  try {
+    const texte = await request.text()
+    if (texte.length > 12000) return repondre({ message: 'Message trop long.' }, 413)
+    corps = JSON.parse(texte)
+  } catch {
+    return repondre({ message: 'Requête invalide.' }, 400)
+  }
+
+  // 3. Champ piège : un humain ne le remplit jamais. On répond "ok" sans rien envoyer.
+  if (corps.siteweb) return repondre({ ok: true })
+
+  const config = formulaires[corps.type]
+  if (!config) return repondre({ message: 'Formulaire inconnu.' }, 400)
+
+  // 4. Limite d'envois par adresse IP.
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'inconnue'
+  if (!peutEnvoyer(ip)) {
+    return repondre({ message: 'Trop d’envois récents. Réessayez dans quelques minutes.' }, 429)
+  }
+
+  // 5. Vérification de chaque champ (la même liste sert à l'affichage).
+  const donnees = {}
+  const erreurs = {}
+  for (const champ of config.champs) {
+    const valeur = nettoyer(corps[champ.nom], champ.type === 'textarea')
+    donnees[champ.nom] = valeur
+
+    if (!valeur) {
+      if (champ.requis) erreurs[champ.nom] = 'Ce champ est obligatoire.'
+      continue
+    }
+    if (champ.max && valeur.length > champ.max) erreurs[champ.nom] = `${champ.max} caractères maximum.`
+    else if (champ.type === 'email' && !EMAIL.test(valeur)) erreurs[champ.nom] = 'Adresse e-mail invalide.'
+    else if (champ.type === 'select' && !champ.options.includes(valeur)) erreurs[champ.nom] = 'Choix invalide.'
+  }
+  if (Object.keys(erreurs).length > 0) {
+    return repondre({ message: 'Merci de corriger les champs signalés.', erreurs }, 422)
+  }
+
+  // 6. Un canal d'envoi doit être configuré.
+  if (!canalDisponible()) {
+    return repondre({ message: `Le formulaire n’est pas encore configuré. Écrivez-nous à ${site.email}.` }, 503)
+  }
+
+  // 7. Construction et envoi du message (texte brut uniquement, aucun HTML).
+  const lignes = config.champs
+    .filter((c) => donnees[c.nom])
+    .map((c) => (c.type === 'textarea' ? `${c.label} :\n${donnees[c.nom]}` : `${c.label} : ${donnees[c.nom]}`))
+
+  const sujet = `[Site ${site.nom}] ${config.objet}${donnees.sujet ? `, ${donnees.sujet}` : ''}`
+  const date = new Date().toLocaleString('fr-FR', { timeZone: 'Africa/Abidjan' })
+  const texte = `${lignes.join('\n\n')}\n\n---\nEnvoyé depuis le site le ${date}`
+  const replyTo = donnees.email
+    ? { name: (donnees.nom || '').replace(/["<>]/g, ''), address: donnees.email }
+    : undefined
+
+  try {
+    await envoyerNotification({ sujet, texte, replyTo })
+  } catch (erreur) {
+    console.error('Envoi du formulaire impossible :', erreur.message)
+    return repondre({ message: `L’envoi a échoué. Écrivez-nous directement à ${site.email}.` }, 502)
+  }
+
+  return repondre({ ok: true })
+}

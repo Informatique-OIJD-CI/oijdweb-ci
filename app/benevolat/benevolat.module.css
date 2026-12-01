@@ -1,0 +1,10 @@
+.page {
+  display: grid;
+  gap: 3rem;
+}
+
+@media (min-width: 900px) {
+  .page {
+    grid-template-columns: 1fr 1.4fr;
+  }
+}

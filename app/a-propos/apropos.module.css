@@ -1,0 +1,77 @@
+.bloc {
+  margin-bottom: 4rem;
+}
+
+.bloc > h2 {
+  margin-bottom: 1.5rem;
+}
+
+.histoire {
+  max-width: 70ch;
+  margin-bottom: 2rem;
+}
+
+.trois {
+  display: grid;
+  gap: 1rem;
+}
+
+.domaines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.domaines li {
+  padding: 0.6rem 1.1rem;
+  border: 2px solid var(--vert);
+  color: var(--vert-fonce);
+  font-weight: 600;
+}
+
+.citation {
+  margin: 0 0 4rem;
+  padding: 2rem;
+  background: var(--vert-fonce);
+  color: var(--blanc);
+  border-left: 8px solid var(--orange);
+}
+
+.citation p {
+  max-width: 60ch;
+  margin: 0 0 1rem;
+  font-family: var(--police-titre), Georgia, serif;
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  line-height: 1.4;
+}
+
+.citation footer {
+  font-weight: 600;
+}
+
+.engagements {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 70ch;
+  margin: 0 0 2rem;
+  padding-left: 1.25rem;
+}
+
+.engagements li::marker {
+  color: var(--orange);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+@media (min-width: 900px) {
+  .trois {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

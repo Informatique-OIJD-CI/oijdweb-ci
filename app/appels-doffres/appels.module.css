@@ -1,0 +1,8 @@
+.contact {
+  margin-top: 4rem;
+  scroll-margin-top: 6rem;
+}
+
+.contact > h2 {
+  margin-bottom: 1.25rem;
+}

@@ -1,0 +1,20 @@
+.lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.75rem;
+  color: #6b7a72;
+  text-decoration: none;
+  opacity: 0.7;
+}
+
+.lien:hover {
+  color: #0b7a3e;
+  opacity: 1;
+}
+
+.lien:focus-visible {
+  outline: 2px solid #0b7a3e;
+  outline-offset: 3px;
+  opacity: 1;
+}

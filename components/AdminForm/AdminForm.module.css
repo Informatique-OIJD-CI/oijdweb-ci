@@ -1,0 +1,45 @@
+.page {
+  display: grid;
+  gap: 2.5rem;
+}
+
+.formulaire {
+  display: grid;
+  gap: 1rem;
+  max-width: 560px;
+}
+
+.formulaire label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+.formulaire input,
+.formulaire textarea {
+  padding: 0.65rem;
+  border: 1px solid var(--bordure);
+  font: inherit;
+}
+
+.supprimer {
+  background: none;
+  border: 1px solid var(--bordure);
+  padding: 0.35rem 0.8rem;
+  font: inherit;
+  cursor: pointer;
+}
+
+.code {
+  overflow-x: auto;
+  padding: 1rem;
+  background: var(--fond-doux);
+  border: 1px solid var(--bordure);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 900px) {
+  .page {
+    grid-template-columns: 1fr 1fr;
+  }
+}

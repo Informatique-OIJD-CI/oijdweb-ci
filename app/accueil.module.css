@@ -1,0 +1,66 @@
+.section {
+  padding: 3.5rem 0 0;
+}
+
+/* Salle du carrousel : bande pleine largeur qui contient l'anneau 3D */
+.salle {
+  padding: 3.5rem 0;
+  overflow: hidden;
+  background: var(--fond-doux);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.intro {
+  margin: 1rem 0 1.5rem;
+  color: var(--texte-doux);
+}
+
+.appels {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.appelOrange,
+.appelVert {
+  height: 100%;
+  padding: 2rem;
+  color: var(--blanc);
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.appelOrange {
+  background: var(--orange-fonce);
+}
+
+.appelVert {
+  background: var(--vert-fonce);
+}
+
+/* Les deux blocs se soulèvent et s'inclinent au survol */
+.appelOrange:hover {
+  transform: perspective(900px) rotateX(3deg) rotateY(-4deg) translateY(-6px);
+}
+
+.appelVert:hover {
+  transform: perspective(900px) rotateX(3deg) rotateY(4deg) translateY(-6px);
+}
+
+.appelOrange h3,
+.appelVert h3 {
+  font-size: 1.5rem;
+}
+
+@media (min-width: 900px) {
+  .appels {
+    grid-template-columns: 1fr 1fr;
+  }
+}
