@@ -1,0 +1,13 @@
+.bureaux {
+  margin-top: 4rem;
+}
+
+.bureau {
+  padding: 1rem 1.25rem;
+  background: var(--fond-doux);
+  border-left: 6px solid var(--vert);
+}
+
+.bureau h3 {
+  margin-bottom: 0.25rem;
+}

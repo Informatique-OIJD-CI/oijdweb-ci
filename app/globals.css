@@ -1,17 +1,17 @@
 /* Couleurs et tailles du site : modifiez ici pour tout changer d'un coup. */
 :root {
-  --orange: #e9730c;
-  --orange-fonce: #b85606;
-  --vert: #0b7a43;
-  --vert-fonce: #075a31;
-  --orange-clair: #fbe3cc;
-  --vert-clair: #dcefe4;
+  --orange: #ff7a00;
+  --orange-fonce: #d96400;
+  --vert: #009a44;
+  --vert-fonce: #00692f;
+  --vert-tres-fonce: #063d20;
   --blanc: #ffffff;
-  --fond-doux: #f4f6f3;
-  --texte: #1f2a24;
-  --texte-doux: #55635b;
-  --bordure: #d5dcd6;
-  --largeur: 1120px;
+  --fond-doux: #f5f8f4;
+  --texte: #14241b;
+  --texte-doux: #4d5f54;
+  --bordure: #d7e0d9;
+  --largeur: 1180px;
+  --espace-section: clamp(3.5rem, 8vw, 6rem);
 }
 
 * {
@@ -48,6 +48,10 @@ a {
   color: var(--vert-fonce);
 }
 
+img {
+  max-width: 100%;
+}
+
 :focus-visible {
   outline: 3px solid var(--orange);
   outline-offset: 2px;
@@ -56,6 +60,14 @@ a {
 .conteneur {
   width: min(100% - 2rem, var(--largeur));
   margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--espace-section);
+}
+
+.section-douce {
+  background: var(--fond-doux);
 }
 
 .grille {
@@ -72,16 +84,6 @@ a {
   list-style: none;
 }
 
-.element {
-  border-left: 4px solid var(--vert);
-  background: var(--fond-doux);
-  padding: 1rem 1.25rem;
-}
-
-.element h3 {
-  margin-bottom: 0.25rem;
-}
-
 .meta {
   color: var(--texte-doux);
   font-size: 0.9375rem;
@@ -90,109 +92,46 @@ a {
 
 .bouton {
   display: inline-block;
-  background: var(--orange-fonce);
-  color: var(--blanc);
-  border: 0;
-  padding: 0.75rem 1.4rem;
+  background: var(--orange);
+  color: var(--vert-tres-fonce);
+  border: 2px solid var(--orange);
+  padding: 0.75rem 1.5rem;
   font: inherit;
-  font-weight: 600;
+  font-weight: 700;
   text-decoration: none;
   cursor: pointer;
 }
 
 .bouton:hover {
-  background: var(--orange);
-}
-
-.boutonContour {
-  display: inline-block;
-  padding: 0.7rem 1.4rem;
-  border: 2px solid var(--vert);
-  color: var(--vert-fonce);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.boutonContour:hover {
-  background: var(--vert);
-  color: var(--blanc);
-}
-
-.boutonBlanc {
-  display: inline-block;
-  padding: 0.7rem 1.4rem;
-  background: var(--blanc);
-  color: var(--texte);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.boutonBlanc:hover {
-  background: var(--fond-doux);
-}
-
-/* Titre de section avec petit trait orange au-dessus */
-.titreSection {
-  margin: 0;
-  padding-top: 0.9rem;
-  border-top: 4px solid var(--orange);
-  display: inline-block;
-}
-
-.lienFleche {
-  color: var(--vert-fonce);
-  font-weight: 600;
-}
-
-/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0, 0, 0, 0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* Étiquette de statut (appels, activités) */
-.badge {
-  display: inline-block;
-  padding: 0.1rem 0.6rem;
-  border: 1px solid var(--bordure);
-  background: var(--blanc);
-  color: var(--texte-doux);
-  font-size: 0.875rem;
-  font-weight: 700;
-}
-
-.badgeOuvert {
-  border-color: var(--vert);
-  background: var(--vert-clair);
-  color: var(--vert-fonce);
-}
-
-/* Lien invisible qui apparaît au clavier pour aller directement au contenu */
-.lienEvitement {
-  position: absolute;
-  top: 0.5rem;
-  left: -9999px;
-  z-index: 100;
-  padding: 0.6rem 1rem;
   background: var(--orange-fonce);
-  color: var(--blanc);
-  font-weight: 600;
+  border-color: var(--orange-fonce);
 }
 
-.lienEvitement:focus {
-  left: 0.5rem;
+.bouton-contour {
+  background: transparent;
+  color: var(--blanc);
+  border-color: var(--blanc);
+}
+
+.bouton-contour:hover {
+  background: var(--blanc);
+  border-color: var(--blanc);
+  color: var(--vert-tres-fonce);
+}
+
+.puce {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  background: var(--orange);
+  color: var(--vert-tres-fonce);
+  font-size: 0.8125rem;
+  font-weight: 700;
 }
 
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
     animation: none !important;
+    scroll-behavior: auto !important;
   }
 }

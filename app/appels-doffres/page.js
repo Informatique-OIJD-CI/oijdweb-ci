@@ -1,47 +1,36 @@
-import Link from 'next/link'
-import Formulaire from '@/components/Formulaire/Formulaire'
 import PageHeader from '@/components/PageHeader/PageHeader'
-import Reveal from '@/components/Reveal/Reveal'
 import { appelsOffres } from '@/data/appels'
+import { formatDate } from '@/lib/format'
 import styles from './appels.module.css'
 
-export const metadata = { title: 'Appels et opportunités' }
+export const metadata = { title: "Appels d'offres" }
 
-const STATUTS = { ouvert: 'Ouvert', resultats: 'Résultats publiés', clos: 'Clos' }
-
-export default function Appels() {
+export default function AppelsOffres() {
   return (
     <>
-      <PageHeader
-        titre="Appels et opportunités"
-        intro="Appels à projets, candidatures, offres, concours, volontariats et programmes de formation."
-      />
-
-      <div className="conteneur">
-        {appelsOffres.length === 0 ? <p>Aucun appel en cours.</p> : null}
+      <PageHeader titre="Appels d'offres" intro="Les consultations et opportunités ouvertes." image="accord" position="50% 30%" />
+      <div className="section conteneur">
+        {appelsOffres.length === 0 ? <p>Aucun appel d’offres en cours.</p> : null}
         <ul className="liste">
-          {appelsOffres.map((a, i) => (
-            <li key={a.id}>
-              <Reveal delay={(i % 3) * 80}>
-                <div className="element">
-                  <h3>{a.titre}</h3>
-                  <p className="meta">
-                    <span className={a.statut === 'ouvert' ? 'badge badgeOuvert' : 'badge'}>{STATUTS[a.statut]}</span>{' '}
-                    {a.type}, {a.departement}
-                  </p>
-                  <p>{a.resume}</p>
-                  <Link href={a.lien}>{a.action}</Link>
-                </div>
-              </Reveal>
+          {appelsOffres.map((a) => (
+            <li key={a.id} className={`${styles.appel} ${a.statut === 'ouvert' ? styles.ouvert : ''}`}>
+              <div>
+                <span className="puce">{a.type}</span>
+                <h2>{a.titre}</h2>
+                <p>{a.resume}</p>
+                <p className="meta">
+                  {a.statut === 'ouvert' ? 'Ouvert' : 'Clos'}
+                  {a.limite ? `, date limite : ${formatDate(a.limite)}` : ', date limite à confirmer'}
+                </p>
+              </div>
+              {a.lien ? (
+                <a href={a.lien} className="bouton" rel="noopener noreferrer">
+                  {a.bouton || 'Télécharger le dossier'}
+                </a>
+              ) : null}
             </li>
           ))}
         </ul>
-
-        <section id="question" className={styles.contact}>
-          <h2 className="titreSection">Une question sur un appel ?</h2>
-          <p>Écrivez-nous en indiquant l’appel concerné : le département responsable vous répondra.</p>
-          <Formulaire type="appel" />
-        </section>
       </div>
     </>
   )

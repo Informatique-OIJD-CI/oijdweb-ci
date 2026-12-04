@@ -1,0 +1,121 @@
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: clamp(500px, 78vh, 720px);
+  background: var(--vert-tres-fonce);
+  color: var(--blanc);
+  overflow: hidden;
+}
+
+.photo {
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.active {
+  opacity: 1;
+}
+
+.voile {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(6, 61, 32, 0.95) 0%, rgba(6, 61, 32, 0.55) 45%, rgba(0, 0, 0, 0.1) 100%);
+}
+
+.contenu {
+  position: relative;
+  padding-bottom: 1.5rem;
+}
+
+.section {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--orange);
+  color: var(--vert-tres-fonce);
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+.contenu h1 {
+  max-width: 18ch;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.commandes {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.legende {
+  margin: 0;
+  font-weight: 600;
+}
+
+.boutons {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.boutons > button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: 2px solid var(--blanc);
+  color: var(--blanc);
+  cursor: pointer;
+}
+
+.boutons > button:hover {
+  background: var(--blanc);
+  color: var(--vert-tres-fonce);
+}
+
+.points {
+  display: flex;
+  gap: 0.25rem;
+}
+
+/* Zone de clic 24px, point visible plus petit */
+.points button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  position: relative;
+}
+
+.points button::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 4px;
+  width: 16px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.points .pointActif::before {
+  background: var(--orange);
+}

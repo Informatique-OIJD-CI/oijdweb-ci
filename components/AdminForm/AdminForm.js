@@ -1,10 +1,12 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { images } from '@/data/images'
 import { ecrireBrouillons, lireBrouillons } from '@/lib/storage'
 import styles from './AdminForm.module.css'
 
-const VIDE = { titre: '', date: '', resume: '' }
+const VIDE = { titre: '', categorie: 'Institutionnel', date: '', image: 'groupe', resume: '' }
+const CATEGORIES = ['Institutionnel', 'Événement', 'Conférence', 'Formation', 'Partenariat', 'Appels']
 
 export default function AdminForm() {
   const [champs, setChamps] = useState(VIDE)
@@ -24,8 +26,11 @@ export default function AdminForm() {
     const nouvelle = {
       id: `n-${Date.now()}`,
       titre: champs.titre.trim(),
+      categorie: champs.categorie,
       date: champs.date,
+      image: champs.image,
       resume: champs.resume.trim(),
+      contenu: [champs.resume.trim()],
     }
     const liste = [nouvelle, ...brouillons]
     ecrireBrouillons(liste)
@@ -52,8 +57,26 @@ export default function AdminForm() {
           <input name="titre" value={champs.titre} onChange={changer} maxLength={120} required />
         </label>
         <label>
+          Catégorie
+          <select name="categorie" value={champs.categorie} onChange={changer}>
+            {CATEGORIES.map((c) => (
+              <option key={c}>{c}</option>
+            ))}
+          </select>
+        </label>
+        <label>
           Date
           <input name="date" type="date" value={champs.date} onChange={changer} required />
+        </label>
+        <label>
+          Photo
+          <select name="image" value={champs.image} onChange={changer}>
+            {Object.keys(images).map((cle) => (
+              <option key={cle} value={cle}>
+                {images[cle].alt}
+              </option>
+            ))}
+          </select>
         </label>
         <label>
           Texte
@@ -70,7 +93,7 @@ export default function AdminForm() {
         {brouillons.length === 0 ? <p>Aucune actualité ajoutée pour le moment.</p> : null}
         <ul className="liste">
           {brouillons.map((b) => (
-            <li key={b.id} className="element">
+            <li key={b.id} className={styles.element}>
               <h3>{b.titre}</h3>
               <p>{b.resume}</p>
               <button type="button" className={styles.supprimer} onClick={() => supprimer(b.id)}>

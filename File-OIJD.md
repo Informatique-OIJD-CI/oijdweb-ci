@@ -1,6 +1,6 @@
 # File Tree: oijd
 
-**Generated:** 12/1/2026, 11:38:01 PM
+**Generated:** 12/4/2026, 3:53:58 AM
 **Root Path:** `c:\Users\fm005\OneDrive\Desktop\OIJDCI\oijd`
 
 ```
@@ -9,6 +9,9 @@
 │   │   ├── 🎨 apropos.module.css
 │   │   └── 📄 page.js
 │   ├── 📁 actualites
+│   │   ├── 📁 [id]
+│   │   │   ├── 🎨 detail.module.css
+│   │   │   └── 📄 page.js
 │   │   └── 📄 page.js
 │   ├── 📁 admin
 │   │   └── 📄 page.js
@@ -22,11 +25,14 @@
 │   │   ├── 🎨 benevolat.module.css
 │   │   └── 📄 page.js
 │   ├── 📁 bureau
+│   │   ├── 🎨 bureau.module.css
 │   │   └── 📄 page.js
 │   ├── 📁 contact
 │   │   ├── 🎨 contact.module.css
 │   │   └── 📄 page.js
 │   ├── 📁 departements
+│   │   └── 📄 page.js
+│   ├── 📁 evenements
 │   │   └── 📄 page.js
 │   ├── 🎨 accueil.module.css
 │   ├── 📄 favicon.ico
@@ -40,6 +46,9 @@
 │   ├── 📁 Carrousel3D
 │   │   ├── 📄 Carrousel3D.js
 │   │   └── 🎨 Carrousel3D.module.css
+│   ├── 📁 EventList
+│   │   ├── 📄 EventList.js
+│   │   └── 🎨 EventList.module.css
 │   ├── 📁 FlipCard
 │   │   ├── 📄 FlipCard.js
 │   │   └── 🎨 FlipCard.module.css
@@ -52,17 +61,31 @@
 │   ├── 📁 Globe
 │   │   ├── 📄 Globe.js
 │   │   └── 🎨 Globe.module.css
+│   ├── 📁 GlobeScroll
+│   │   ├── 📄 GlobeScroll.js
+│   │   ├── 🎨 GlobeScroll.module.css
+│   │   └── 📄 scene.js
 │   ├── 📁 Header
 │   │   ├── 📄 Header.js
 │   │   └── 🎨 Header.module.css
 │   ├── 📁 Hero
 │   │   ├── 📄 Hero.js
 │   │   └── 🎨 Hero.module.css
+│   ├── 📁 HeroCarousel
+│   │   ├── 📄 HeroCarousel.js
+│   │   └── 🎨 HeroCarousel.module.css
 │   ├── 📁 LienAdmin
 │   │   ├── 📄 LienAdmin.js
 │   │   └── 🎨 LienAdmin.module.css
-│   ├── 📁 NewsBoard
-│   │   └── 📄 NewsBoard.js
+│   ├── 📁 NewsCard
+│   │   ├── 📄 NewsCard.js
+│   │   └── 🎨 NewsCard.module.css
+│   ├── 📁 NewsCoverflow
+│   │   ├── 📄 NewsCoverflow.js
+│   │   └── 🎨 NewsCoverflow.module.css
+│   ├── 📁 NewsGrid
+│   │   ├── 📄 NewsGrid.js
+│   │   └── 🎨 NewsGrid.module.css
 │   ├── 📁 PageHeader
 │   │   ├── 📄 PageHeader.js
 │   │   └── 🎨 PageHeader.module.css
@@ -72,31 +95,64 @@
 │   ├── 📁 Reveal
 │   │   ├── 📄 Reveal.js
 │   │   └── 🎨 Reveal.module.css
+│   ├── 📁 SectionTitle
+│   │   ├── 📄 SectionTitle.js
+│   │   └── 🎨 SectionTitle.module.css
+│   ├── 📁 SmoothScroll
+│   │   └── 📄 SmoothScroll.js
 │   └── 📁 TopBar
 │       ├── 📄 TopBar.js
 │       └── 🎨 TopBar.module.css
 ├── 📁 data
+│   ├── 📄 accueil.js
 │   ├── 📄 activites.js
 │   ├── 📄 actualites.js
 │   ├── 📄 appels.js
 │   ├── 📄 apropos.js
 │   ├── 📄 departements.js
+│   ├── 📄 evenements.js
 │   ├── 📄 formulaires.js
+│   ├── 📄 globe.js
+│   ├── 📄 images.js
+│   ├── 📄 landMask.js
 │   ├── 📄 membres.js
 │   ├── 📄 parcours.js
 │   ├── 📄 partenaires.js
 │   ├── 📄 reseau.js
 │   └── 📄 site.js
 ├── 📁 lib
+│   ├── 📄 defilement.js
 │   ├── 📄 envois.js
 │   ├── 📄 format.js
 │   ├── 📄 limite.js
+│   ├── 📄 notifier.js
 │   ├── 📄 securite.js
-│   └── 📄 storage.js
+│   ├── 📄 storage.js
+│   └── 📄 useActualites.js
 ├── 📁 public
+│   ├── 📁 images
+│   │   ├── 🖼️ anniversaire-1-an.jpg
+│   │   ├── 🖼️ anniversaire-1-an.webp
+│   │   ├── 🖼️ atelier-formation.jpg
+│   │   ├── 🖼️ atelier-formation.webp
+│   │   ├── 🖼️ conference-puissance.jpg
+│   │   ├── 🖼️ conference-puissance.webp
+│   │   ├── 🖼️ fabrique-diplomatie.jpg
+│   │   ├── 🖼️ fabrique-diplomatie.webp
+│   │   ├── 🖼️ groupe-jeunes.jpg
+│   │   ├── 🖼️ groupe-jeunes.webp
+│   │   ├── 🖼️ rencontre-groupe.jpg
+│   │   ├── 🖼️ rencontre-groupe.webp
+│   │   ├── 🖼️ semaine-zlecaf.jpg
+│   │   ├── 🖼️ semaine-zlecaf.webp
+│   │   ├── 🖼️ signature-accord.jpg
+│   │   ├── 🖼️ signature-accord.webp
+│   │   ├── 🖼️ simulation-diplomatique.jpg
+│   │   └── 🖼️ simulation-diplomatique.webp
 │   ├── 🖼️ logo.png
 │   └── 🖼️ logo.svg
 ├── ⚙️ .gitignore
+├── 📝 File-OIJD.md
 ├── 📝 README.md
 ├── 📄 eslint.config.mjs
 ├── ⚙️ jsconfig.json

@@ -16,10 +16,17 @@
 }
 
 .formulaire input,
+.formulaire select,
 .formulaire textarea {
   padding: 0.65rem;
   border: 1px solid var(--bordure);
   font: inherit;
+}
+
+.element {
+  border-left: 4px solid var(--vert);
+  background: var(--fond-doux);
+  padding: 1rem 1.25rem;
 }
 
 .supprimer {

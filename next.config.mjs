@@ -1,15 +1,12 @@
-const enDeveloppement = process.env.NODE_ENV !== 'production'
-
-// 'unsafe-eval' est ajouté seulement en local (npm run dev), jamais en production.
-const scripts = enDeveloppement
-  ? "script-src 'self' 'unsafe-inline' 'unsafe-eval'"
-  : "script-src 'self' 'unsafe-inline'"
-
 // En-têtes de sécurité appliqués à toutes les pages.
+const isDev = process.env.NODE_ENV !== 'production'
+
 const securityHeaders = [
   {
     key: 'Content-Security-Policy',
-    value: `default-src 'self'; ${scripts}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`,
+    // 'unsafe-eval' est ajouté uniquement en développement (npm run dev) : React en a besoin.
+    // En production (Vercel), il n'est pas présent.
+    value: `default-src 'self'; script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ''}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'`,
   },
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'X-Content-Type-Options', value: 'nosniff' },
@@ -20,6 +17,10 @@ const securityHeaders = [
 
 const nextConfig = {
   poweredByHeader: false,
+  // Obligatoire sous Next 16 : sans cela, quality={90} retombe à 75.
+  images: {
+    qualities: [75, 90],
+  },
   async headers() {
     return [{ source: '/:path*', headers: securityHeaders }]
   },

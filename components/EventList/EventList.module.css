@@ -1,0 +1,82 @@
+.ligne {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 1rem 1.5rem;
+  align-items: center;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  padding: 1rem;
+}
+
+.avenir {
+  border-left: 6px solid var(--orange);
+}
+
+.date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.6rem 0;
+  background: var(--vert-fonce);
+  color: var(--blanc);
+  line-height: 1.1;
+}
+
+.date strong {
+  font-family: var(--police-titre), Georgia, serif;
+  font-size: 2rem;
+}
+
+.date span {
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.statut {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--vert-fonce);
+}
+
+.avenir .statut {
+  color: var(--orange-fonce);
+}
+
+.infos h3 {
+  margin: 0.1rem 0 0.25rem;
+  font-size: 1.25rem;
+}
+
+.infos p {
+  margin-bottom: 0.4rem;
+  color: var(--texte-doux);
+  font-size: 0.97rem;
+}
+
+.lieu {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.photo {
+  position: relative;
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 9;
+}
+
+.photo img {
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+
+@media (min-width: 700px) {
+  .ligne {
+    grid-template-columns: 96px 1fr 240px;
+  }
+
+  .photo {
+    grid-column: auto;
+    aspect-ratio: 4 / 3;
+  }
+}

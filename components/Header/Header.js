@@ -2,7 +2,6 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 import { FiMenu, FiX } from 'react-icons/fi'
 import { navigation, site } from '@/data/site'
@@ -10,16 +9,15 @@ import styles from './Header.module.css'
 
 export default function Header() {
   const [ouvert, setOuvert] = useState(false)
-  const chemin = usePathname()
 
   return (
     <header className={styles.entete}>
       <div className={`conteneur ${styles.barre}`}>
         <Link href="/" className={styles.marque} onClick={() => setOuvert(false)}>
-          <Image src="/logo.svg" alt="" width={48} height={48} unoptimized />
-          <span className={styles.nom}>
-            <strong>{site.nom}</strong>
-            <small>{site.section}</small>
+          <Image src="/logo.png" alt="" width={48} height={48} />
+          <span>
+            {site.nom}
+            <small>Section CIV</small>
           </span>
         </Link>
 
@@ -40,13 +38,7 @@ export default function Header() {
           className={`${styles.menu} ${ouvert ? styles.menuOuvert : ''}`}
         >
           {navigation.map((lien) => (
-            <Link
-              key={lien.href}
-              href={lien.href}
-              className={chemin === lien.href ? styles.actif : ''}
-              aria-current={chemin === lien.href ? 'page' : undefined}
-              onClick={() => setOuvert(false)}
-            >
+            <Link key={lien.href} href={lien.href} onClick={() => setOuvert(false)}>
               {lien.label}
             </Link>
           ))}

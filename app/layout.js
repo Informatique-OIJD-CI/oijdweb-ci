@@ -1,7 +1,7 @@
 import { Bitter, Public_Sans } from 'next/font/google'
 import Header from '@/components/Header/Header'
-import TopBar from '@/components/TopBar/TopBar'
 import Footer from '@/components/Footer/Footer'
+import SmoothScroll from '@/components/SmoothScroll/SmoothScroll'
 import { site } from '@/data/site'
 import './globals.css'
 
@@ -9,20 +9,17 @@ const titre = Bitter({ subsets: ['latin'], variable: '--police-titre', display: 
 const texte = Public_Sans({ subsets: ['latin'], variable: '--police-texte', display: 'swap' })
 
 export const metadata = {
-  title: { default: `${site.nom}, ${site.nomComplet} (${site.sectionCourte})`, template: `%s | ${site.nom}` },
-  description: site.slogan,
+  title: { default: `${site.nom}, ${site.section}`, template: `%s | ${site.nom}` },
+  description: `${site.nomComplet}, ${site.section}. ${site.slogan}`,
 }
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="fr" data-scroll-behavior="smooth" className={`${titre.variable} ${texte.variable}`}>
+    <html lang="fr" className={`${titre.variable} ${texte.variable}`}>
       <body>
-        <a href="#contenu" className="lienEvitement">
-          Aller au contenu
-        </a>
-        <TopBar />
+        <SmoothScroll />
         <Header />
-        <main id="contenu">{children}</main>
+        <main>{children}</main>
         <Footer />
       </body>
     </html>

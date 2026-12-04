@@ -1,8 +1,6 @@
 .carte {
-  display: block;
-  width: 100%;
   perspective: 1000px;
-  height: 260px;
+  height: 250px;
   padding: 0;
   border: 0;
   background: none;
@@ -11,17 +9,6 @@
   cursor: pointer;
 }
 
-/* Couche 1 : l'inclinaison selon la souris */
-.inclinaison {
-  display: block;
-  width: 100%;
-  height: 100%;
-  transform-style: preserve-3d;
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.2s ease-out;
-}
-
-/* Couche 2 : le retournement recto / verso */
 .interieur {
   position: relative;
   display: block;
@@ -31,7 +18,9 @@
   transition: transform 0.6s;
 }
 
-.retournee {
+.carte:hover .interieur,
+.carte:focus-visible .interieur,
+.retournee .interieur {
   transform: rotateY(180deg);
 }
 
@@ -52,35 +41,35 @@
   justify-content: center;
   text-align: center;
   background: var(--blanc);
-  color: var(--vert-fonce);
+  color: var(--vert-tres-fonce);
   border-top: 6px solid var(--orange);
+}
+
+.rond {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--fond-doux);
+  color: var(--vert);
 }
 
 .verso {
   justify-content: center;
-  background: var(--vert);
+  background: var(--vert-fonce);
   color: var(--blanc);
-  border-color: var(--vert);
+  border-color: var(--vert-fonce);
+  border-top: 6px solid var(--orange);
   transform: rotateY(180deg);
   font-size: 0.97rem;
 }
 
 .titre {
   font-family: var(--police-titre), Georgia, serif;
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   font-weight: 700;
-}
-
-.initiales {
-  display: grid;
-  place-items: center;
-  width: 72px;
-  height: 72px;
-  background: var(--orange-fonce);
-  color: var(--blanc);
-  font-family: var(--police-titre), Georgia, serif;
-  font-size: 1.75rem;
-  font-weight: 700;
+  line-height: 1.25;
 }
 
 .details {
@@ -92,11 +81,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .inclinaison {
-    transform: none;
-    transition: none;
-  }
-
   .interieur {
     transition: none;
   }

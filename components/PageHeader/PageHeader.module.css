@@ -1,65 +1,43 @@
 .bandeau {
   position: relative;
-  overflow: hidden;
-  padding: 3rem 0 2rem;
+  padding: 3.5rem 0 2.5rem;
   background: var(--fond-doux);
   border-bottom: 1px solid var(--bordure);
-  margin-bottom: 2.5rem;
+  overflow: hidden;
 }
 
-/* Deux barres inclinées aux couleurs du drapeau */
-.bandeau::before,
-.bandeau::after {
+.avecImage {
+  display: flex;
+  align-items: flex-end;
+  min-height: clamp(260px, 38vh, 380px);
+  background: var(--vert-tres-fonce);
+  color: var(--blanc);
+}
+
+.image {
+  object-fit: cover;
+}
+
+/* Voile pour garder le texte lisible sur la photo */
+.avecImage::after {
   content: '';
   position: absolute;
-  top: 0;
-  display: none;
-  width: 44px;
-  height: 100%;
-  transform: skewX(-20deg);
+  inset: 0;
+  background: linear-gradient(to top, rgba(6, 61, 32, 0.92), rgba(6, 61, 32, 0.25) 70%);
 }
 
-.bandeau::before {
-  right: 15%;
-  background: var(--orange-clair);
-}
-
-.bandeau::after {
-  right: 9%;
-  background: var(--vert-clair);
-}
-
-.contenu {
+.texte {
   position: relative;
   z-index: 1;
 }
 
-.bandeau h1 {
-  font-size: clamp(2rem, 5vw, 2.75rem);
-  animation: entrer 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+.texte h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 0.25rem;
 }
 
-.bandeau p {
+.texte p {
   margin: 0;
-  color: var(--texte-doux);
-  animation: entrer 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
-}
-
-@keyframes entrer {
-  from {
-    opacity: 0;
-    transform: perspective(700px) rotateX(-25deg) translateY(18px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@media (min-width: 700px) {
-  .bandeau::before,
-  .bandeau::after {
-    display: block;
-  }
+  color: inherit;
+  opacity: 0.9;
 }

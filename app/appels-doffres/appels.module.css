@@ -1,8 +1,24 @@
-.contact {
-  margin-top: 4rem;
-  scroll-margin-top: 6rem;
+.appel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-left: 6px solid var(--bordure);
 }
 
-.contact > h2 {
-  margin-bottom: 1.25rem;
+.ouvert {
+  border-left-color: var(--vert);
+}
+
+.appel h2 {
+  margin: 0.5rem 0 0.25rem;
+  font-size: 1.4rem;
+}
+
+.appel p {
+  margin-bottom: 0.25rem;
 }

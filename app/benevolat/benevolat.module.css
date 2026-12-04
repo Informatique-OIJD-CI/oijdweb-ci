@@ -1,10 +1,32 @@
-.page {
-  display: grid;
-  gap: 3rem;
+.mission {
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
 }
 
-@media (min-width: 900px) {
-  .page {
-    grid-template-columns: 1fr 1.4fr;
-  }
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+
+.photo img {
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+
+.texte {
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.texte h2 {
+  font-size: 1.3rem;
+}
+
+.texte p {
+  margin: 0;
+  color: var(--texte-doux);
+}
+
+.appel {
+  margin-top: 3rem;
+  text-align: center;
 }
