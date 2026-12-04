@@ -18,10 +18,16 @@
   transition: transform 0.6s;
 }
 
-.carte:hover .interieur,
 .carte:focus-visible .interieur,
 .retournee .interieur {
   transform: rotateY(180deg);
+}
+
+/* Le survol ne retourne la carte que s'il y a une vraie souris (pas sur téléphone). */
+@media (hover: hover) {
+  .carte:hover .interieur {
+    transform: rotateY(180deg);
+  }
 }
 
 .face {
@@ -42,7 +48,6 @@
   text-align: center;
   background: var(--blanc);
   color: var(--vert-tres-fonce);
-  border-top: 6px solid var(--orange);
 }
 
 .rond {
@@ -51,8 +56,8 @@
   width: 68px;
   height: 68px;
   border-radius: 50%;
-  background: var(--fond-doux);
-  color: var(--vert);
+  background: var(--orange);
+  color: var(--vert-tres-fonce);
 }
 
 .verso {
@@ -60,7 +65,6 @@
   background: var(--vert-fonce);
   color: var(--blanc);
   border-color: var(--vert-fonce);
-  border-top: 6px solid var(--orange);
   transform: rotateY(180deg);
   font-size: 0.97rem;
 }

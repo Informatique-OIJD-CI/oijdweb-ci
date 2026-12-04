@@ -13,14 +13,18 @@ export default function AppelsOffres() {
         {appelsOffres.length === 0 ? <p>Aucun appel d’offres en cours.</p> : null}
         <ul className="liste">
           {appelsOffres.map((a) => (
-            <li key={a.id} className={`${styles.appel} ${a.statut === 'ouvert' ? styles.ouvert : ''}`}>
+            <li key={a.id} className={styles.appel}>
               <div>
-                <span className="puce">{a.type}</span>
+                <div className={styles.etiquettes}>
+                  <span className="puce">{a.type}</span>
+                  <span className={`${styles.etat} ${a.statut === 'ouvert' ? styles.ouvert : ''}`}>
+                    {a.statut === 'ouvert' ? 'Ouvert' : 'Clos'}
+                  </span>
+                </div>
                 <h2>{a.titre}</h2>
                 <p>{a.resume}</p>
                 <p className="meta">
-                  {a.statut === 'ouvert' ? 'Ouvert' : 'Clos'}
-                  {a.limite ? `, date limite : ${formatDate(a.limite)}` : ', date limite à confirmer'}
+                  {a.limite ? `Date limite : ${formatDate(a.limite)}` : 'Date limite à confirmer'}
                 </p>
               </div>
               {a.lien ? (

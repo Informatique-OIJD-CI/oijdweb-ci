@@ -37,7 +37,6 @@
   padding: 2rem;
   background: var(--vert-fonce);
   color: var(--blanc);
-  border-left: 8px solid var(--orange);
 }
 
 .citation p {

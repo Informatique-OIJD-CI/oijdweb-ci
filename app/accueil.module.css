@@ -34,7 +34,6 @@
 .cadrePhoto {
   position: relative;
   aspect-ratio: 4 / 3;
-  box-shadow: 14px 14px 0 var(--vert);
 }
 
 .cadrePhoto img {
@@ -75,7 +74,6 @@
   padding: 1.5rem;
   background: var(--blanc);
   border: 1px solid var(--bordure);
-  border-top: 6px solid var(--vert);
 }
 
 .appel h3 {
@@ -120,12 +118,11 @@
   width: 84px;
   height: 84px;
   border-radius: 50%;
-  background: var(--vert-fonce);
-  color: var(--blanc);
+  background: var(--orange);
+  color: var(--vert-tres-fonce);
   font-family: var(--police-titre), Georgia, serif;
   font-size: 1.75rem;
   font-weight: 700;
-  box-shadow: 0 0 0 5px var(--orange);
 }
 
 .citation blockquote {
@@ -156,7 +153,6 @@
   gap: 0.25rem;
   padding: 1.25rem;
   border: 1px solid var(--bordure);
-  border-left: 6px solid var(--orange);
 }
 
 .partenaires span {
@@ -209,8 +205,4 @@
     background-attachment: scroll;
   }
 
-  .cadrePhoto {
-    box-shadow: 10px 10px 0 var(--vert);
-    margin-right: 10px;
-  }
 }

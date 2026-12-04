@@ -5,7 +5,7 @@
 .bureau {
   padding: 1rem 1.25rem;
   background: var(--fond-doux);
-  border-left: 6px solid var(--vert);
+  border: 1px solid var(--bordure);
 }
 
 .bureau h3 {

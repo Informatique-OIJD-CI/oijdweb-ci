@@ -3,12 +3,17 @@
 import { NextResponse } from 'next/server'
 import { formulaires } from '@/data/formulaires'
 import { site } from '@/data/site'
-import { peutEnvoyer } from '@/lib/envois'
+import { peutEnvoyer, peutEnvoyerGlobal } from '@/lib/envois'
 import { canalDisponible, envoyerNotification } from '@/lib/notifier'
 
 export const runtime = 'nodejs'
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
+// Taille maximale d'une requête, en caractères.
+const TAILLE_MAX = 12000
+
+// Adresse e-mail simple : lettres, chiffres et . _ % + - seulement.
+// Volontairement stricte : ni espace, ni guillemet, ni virgule, ni chevron.
+const EMAIL = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/
 
 function repondre(corps, statut = 200) {
   return NextResponse.json(corps, { status: statut })
@@ -33,25 +38,33 @@ export async function POST(request) {
     return repondre({ message: 'Requête refusée.' }, 403)
   }
 
-  // 2. Lecture du contenu, avec une taille maximale.
+  // 2. Lecture du contenu, avec une taille maximale (vérifiée avant et après lecture).
+  const annonce = Number(request.headers.get('content-length') || 0)
+  if (annonce > TAILLE_MAX) return repondre({ message: 'Message trop long.' }, 413)
+
   let corps
   try {
     const texte = await request.text()
-    if (texte.length > 12000) return repondre({ message: 'Message trop long.' }, 413)
+    if (texte.length > TAILLE_MAX) return repondre({ message: 'Message trop long.' }, 413)
     corps = JSON.parse(texte)
   } catch {
+    return repondre({ message: 'Requête invalide.' }, 400)
+  }
+  // Le contenu doit être un objet (pas null, pas une liste, pas un nombre).
+  if (!corps || typeof corps !== 'object' || Array.isArray(corps)) {
     return repondre({ message: 'Requête invalide.' }, 400)
   }
 
   // 3. Champ piège : un humain ne le remplit jamais. On répond "ok" sans rien envoyer.
   if (corps.siteweb) return repondre({ ok: true })
 
-  const config = formulaires[corps.type]
+  // Seuls les formulaires déclarés dans data/formulaires.js sont acceptés.
+  const config = typeof corps.type === 'string' && Object.hasOwn(formulaires, corps.type) ? formulaires[corps.type] : null
   if (!config) return repondre({ message: 'Formulaire inconnu.' }, 400)
 
-  // 4. Limite d'envois par adresse IP.
+  // 4. Limites d'envois : par adresse IP, puis pour l'ensemble du site.
   const ip = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'inconnue'
-  if (!peutEnvoyer(ip)) {
+  if (!peutEnvoyer(ip) || !peutEnvoyerGlobal()) {
     return repondre({ message: 'Trop d’envois récents. Réessayez dans quelques minutes.' }, 429)
   }
 
@@ -88,7 +101,7 @@ export async function POST(request) {
   const date = new Date().toLocaleString('fr-FR', { timeZone: 'Africa/Abidjan' })
   const texte = `${lignes.join('\n\n')}\n\n---\nEnvoyé depuis le site le ${date}`
   const replyTo = donnees.email
-    ? { name: (donnees.nom || '').replace(/["<>]/g, ''), address: donnees.email }
+    ? { name: (donnees.nom || '').replace(/["<>,;]/g, ''), address: donnees.email }
     : undefined
 
   try {

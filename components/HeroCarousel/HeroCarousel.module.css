@@ -3,7 +3,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  min-height: clamp(500px, 78vh, 720px);
+  min-height: clamp(540px, 86svh, 760px);
   background: var(--vert-tres-fonce);
   color: var(--blanc);
   overflow: hidden;
@@ -27,6 +27,7 @@
 
 .contenu {
   position: relative;
+  padding-top: 6rem;
   padding-bottom: 1.5rem;
 }
 
@@ -118,4 +119,30 @@
 
 .points .pointActif::before {
   background: var(--orange);
+}
+
+/* Profondeur : la photo se déplace plus lentement que la page (navigateurs compatibles). */
+@supports (animation-timeline: view()) {
+  .photo {
+    animation: parallaxe linear both;
+    animation-timeline: view();
+    animation-range: exit 0% exit 100%;
+  }
+}
+
+@keyframes parallaxe {
+  to {
+    transform: translateY(14%) scale(1.08);
+  }
+}
+
+@media (max-width: 600px) {
+  .commandes {
+    justify-content: center;
+  }
+
+  .legende {
+    width: 100%;
+    text-align: center;
+  }
 }

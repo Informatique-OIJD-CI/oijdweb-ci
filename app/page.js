@@ -1,6 +1,9 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import * as Icones from 'react-icons/fi'
+import Chapitres from '@/components/Chapitres/Chapitres'
+import Compteur from '@/components/Compteur/Compteur'
+import Cylindre3D from '@/components/Cylindre3D/Cylindre3D'
 import EventList from '@/components/EventList/EventList'
 import FlipCard from '@/components/FlipCard/FlipCard'
 import GlobeScroll from '@/components/GlobeScroll/GlobeScroll'
@@ -22,7 +25,9 @@ export default function Accueil() {
         <ul className={`conteneur ${styles.chiffresListe}`}>
           {chiffres.map((c) => (
             <li key={c.libelle}>
-              <strong>{c.valeur}</strong>
+              <strong>
+                <Compteur valeur={c.valeur} />
+              </strong>
               <span>{c.libelle}</span>
             </li>
           ))}
@@ -54,6 +59,8 @@ export default function Accueil() {
         </div>
       </section>
 
+      <Cylindre3D />
+
       <GlobeScroll />
 
       <section className="section section-douce">
@@ -77,6 +84,8 @@ export default function Accueil() {
         />
         <EventList limite={3} />
       </section>
+
+      <Chapitres />
 
       <section className="section section-douce">
         <div className="conteneur">

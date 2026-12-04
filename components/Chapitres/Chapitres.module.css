@@ -1,0 +1,188 @@
+.scene {
+  position: relative;
+  height: calc(var(--chapitres, 3) * 90svh);
+}
+
+.fixe {
+  position: sticky;
+  top: var(--haut-entete, 78px);
+  display: grid;
+  height: calc(100svh - var(--haut-entete, 78px));
+  overflow: hidden;
+}
+
+/* Tous les chapitres sont superposés ; seul le chapitre actif est visible. */
+.chapitre {
+  position: relative;
+  grid-area: 1 / 1;
+  display: grid;
+  align-items: center;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.6s ease, visibility 0.6s;
+}
+
+.actif {
+  opacity: 1;
+  visibility: visible;
+  z-index: 1;
+}
+
+/* Couleurs : orange avec texte vert très foncé, vert avec texte blanc, blanc. */
+.orange {
+  --teinte: rgba(6, 61, 32, 0.12);
+  background: var(--orange, #ff7a00);
+  color: var(--vert-tres-fonce, #063d20);
+}
+
+.vert {
+  --teinte: rgba(255, 255, 255, 0.1);
+  background: var(--vert-fonce, #00692f);
+  color: #ffffff;
+}
+
+.blanc {
+  --teinte: rgba(255, 122, 0, 0.14);
+  background: #ffffff;
+  color: var(--texte, #14241b);
+}
+
+.numero {
+  position: absolute;
+  right: 0.5rem;
+  bottom: -0.15em;
+  font-family: var(--police-titre), Georgia, serif;
+  font-size: clamp(9rem, 40vw, 26rem);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--teinte);
+  pointer-events: none;
+  user-select: none;
+}
+
+.contenu {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  justify-items: center;
+}
+
+.texte {
+  order: 2;
+  text-align: center;
+}
+
+.texte h2 {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  margin-bottom: 0.5rem;
+}
+
+.texte p {
+  margin-inline: auto;
+  font-size: clamp(1rem, 2.4vw, 1.2rem);
+}
+
+.lien {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+
+/* La photo se penche selon la progression du défilement. */
+.carte {
+  position: relative;
+  order: 1;
+  height: min(38svh, 420px);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.08);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.3);
+  transform: perspective(1100px) rotateY(var(--incline-y, 16deg)) rotateX(var(--incline-x, 0deg));
+  will-change: transform;
+}
+
+.carte img {
+  object-fit: cover;
+}
+
+.points {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform: translateX(-50%);
+}
+
+.points li {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.35;
+  transition: width 0.3s ease, opacity 0.3s ease;
+}
+
+.points .pointActif {
+  width: 1.75rem;
+  border-radius: 0.25rem;
+  opacity: 1;
+}
+
+@media (min-width: 900px) {
+  .contenu {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 4rem;
+  }
+
+  .texte {
+    order: 1;
+    text-align: left;
+  }
+
+  .texte p {
+    margin-inline: 0;
+  }
+
+  .carte {
+    order: 2;
+    height: min(62svh, 520px);
+  }
+}
+
+/* Préférence "moins d'animations" : les chapitres s'empilent, sans effet. */
+.statique {
+  height: auto;
+}
+
+.statique .fixe {
+  position: static;
+  display: block;
+  height: auto;
+  overflow: visible;
+}
+
+.statique .chapitre {
+  opacity: 1;
+  visibility: visible;
+  padding-block: 3rem;
+}
+
+.statique .carte {
+  transform: none;
+}
+
+.statique .points {
+  display: none;
+}

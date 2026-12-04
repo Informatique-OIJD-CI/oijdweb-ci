@@ -74,3 +74,36 @@ Pour changer l'icône d'un département : mettez le nom (ex. `FiGlobe`) dans `da
 
 Poussez sur GitHub, importez le dépôt dans Vercel, ajoutez `ADMIN_USER` et `ADMIN_PASSWORD`
 dans *Settings > Environment Variables*.
+
+
+# Correctifs de sécurité
+
+Copiez ces 4 fichiers dans le projet, en remplaçant les anciens (même chemin) :
+
+```
+oijd/
+├── app/api/contact/route.js    REMPLACER
+├── lib/envois.js               REMPLACER
+├── proxy.js                    REMPLACER
+└── next.config.mjs             REMPLACER
+```
+
+Puis : `npm run build`. Si le build passe, tout est en place.
+
+## Ce qui change
+
+| Fichier | Changement |
+|---|---|
+| route.js | Ne plante plus si le contenu est vide (null) ou si le type du formulaire est "__proto__" ou "constructor". Refuse les requêtes trop grosses avant de les lire. E-mail plus strict (ni virgule, ni guillemet, ni chevron). Ajoute la limite globale. |
+| envois.js | Ajoute une limite pour tout le site : 60 envois par heure, toutes adresses IP confondues. |
+| proxy.js | Branche enfin lib/securite.js et lib/limite.js : blocage de 15 min après 5 mauvais mots de passe, comparaison en temps constant, mot de passe avec ":" accepté. |
+| next.config.mjs | Ajoute object-src 'none' dans la politique de sécurité du contenu (CSP). |
+
+## Réglages
+
+| Je veux changer | Où |
+|---|---|
+| Nombre d'envois par IP et par 10 min | MAX_ENVOIS dans lib/envois.js |
+| Nombre d'envois par heure pour tout le site | MAX_GLOBAL dans lib/envois.js |
+| Nombre d'échecs de connexion admin avant blocage | MAX_ECHECS dans lib/limite.js |
+| Durée du blocage admin | DUREE_MS dans lib/limite.js |

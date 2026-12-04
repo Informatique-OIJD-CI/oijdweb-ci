@@ -21,7 +21,7 @@
 
 .logo {
   background: var(--blanc);
-  padding: 4px;
+  padding: 6px 10px;
   margin-bottom: 0.75rem;
 }
 
@@ -41,4 +41,3 @@
     grid-template-columns: 1.4fr 1fr 1.2fr;
   }
 }
-

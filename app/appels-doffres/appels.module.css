@@ -7,11 +7,27 @@
   padding: 1.5rem;
   background: var(--blanc);
   border: 1px solid var(--bordure);
-  border-left: 6px solid var(--bordure);
+}
+
+.etiquettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.etat {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  background: var(--fond-doux);
+  border: 1px solid var(--bordure);
+  font-size: 0.8125rem;
+  font-weight: 700;
 }
 
 .ouvert {
-  border-left-color: var(--vert);
+  background: var(--vert-fonce);
+  border-color: var(--vert-fonce);
+  color: var(--blanc);
 }
 
 .appel h2 {

@@ -1,0 +1,143 @@
+.scene {
+  position: relative;
+  height: 320svh;
+  background: var(--fond-doux, #f5f8f4);
+}
+
+.fixe {
+  position: sticky;
+  top: var(--haut-entete, 78px);
+  display: flex;
+  flex-direction: column;
+  height: calc(100svh - var(--haut-entete, 78px));
+  overflow: hidden;
+}
+
+/* Mot géant derrière l'anneau. */
+.mot {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  z-index: 0;
+  font-family: var(--police-titre), Georgia, serif;
+  font-size: clamp(5rem, 24vw, 20rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: rgba(255, 122, 0, 0.22);
+  transform: translate3d(var(--decalage, 0vw), -50%, 0);
+  will-change: transform;
+  pointer-events: none;
+  user-select: none;
+}
+
+.entete {
+  position: relative;
+  z-index: 2;
+  padding-top: 1.25rem;
+}
+
+.entete h2 {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  margin-bottom: 0.25rem;
+}
+
+.entete p {
+  margin: 0;
+  color: var(--texte-doux, #4d5f54);
+}
+
+/* Zone où l'anneau tourne : la perspective donne l'effet 3D. */
+.plateau {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 0;
+  perspective: 1300px;
+}
+
+.bague {
+  --face: clamp(150px, min(54vw, 36svh), 300px);
+  --angle: 0deg;
+  position: relative;
+  width: var(--face);
+  height: calc(var(--face) * 1.25);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--face) * -0.8)) rotateX(-6deg) rotateY(var(--angle));
+  will-change: transform;
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--ocean, #e3efe6);
+  backface-visibility: hidden;
+}
+
+.face img {
+  object-fit: cover;
+}
+
+.legende {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  margin: 0 auto;
+  padding-bottom: 1.25rem;
+  font-family: var(--police-titre), Georgia, serif;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  font-weight: 700;
+  text-align: center;
+}
+
+.legende span {
+  color: var(--orange-fonce, #d96400);
+  font-family: var(--police-texte), system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* Préférence "moins d'animations" : simple grille de photos, sans 3D. */
+.statique {
+  height: auto;
+}
+
+.statique .fixe {
+  position: static;
+  height: auto;
+  padding-bottom: 2rem;
+}
+
+.statique .mot,
+.statique .legende {
+  display: none;
+}
+
+.statique .plateau {
+  perspective: none;
+}
+
+.statique .bague {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 1rem;
+  width: min(100% - 2rem, var(--largeur, 1180px));
+  height: auto;
+  transform: none;
+}
+
+.statique .face {
+  position: relative;
+  aspect-ratio: 4 / 5;
+}

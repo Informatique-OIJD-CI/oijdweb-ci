@@ -8,8 +8,9 @@
   padding: 1rem;
 }
 
-.avenir {
-  border-left: 6px solid var(--orange);
+.avenir .date {
+  background: var(--orange);
+  color: var(--vert-tres-fonce);
 }
 
 .date {

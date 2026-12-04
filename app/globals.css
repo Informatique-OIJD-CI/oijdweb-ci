@@ -10,6 +10,8 @@
   --texte: #14241b;
   --texte-doux: #4d5f54;
   --bordure: #d7e0d9;
+  --vert-clair: #e3efe6;
+  --haut-entete: 78px;
   --largeur: 1180px;
   --espace-section: clamp(3.5rem, 8vw, 6rem);
 }
@@ -22,8 +24,14 @@ html {
   scroll-behavior: smooth;
 }
 
+/* clip (et non hidden) : coupe tout débordement horizontal sans casser les scènes collantes. */
+main {
+  overflow-x: clip;
+}
+
 body {
   margin: 0;
+  -webkit-text-size-adjust: 100%;
   background: var(--blanc);
   color: var(--texte);
   font-family: var(--police-texte), system-ui, sans-serif;

@@ -1,19 +1,19 @@
 .scene {
   perspective: 1400px;
+  overflow-x: clip;
 }
 
+/* Toutes les cartes sont empilées dans la même case : la hauteur s'adapte au contenu. */
 .piste {
-  position: relative;
-  height: 520px;
+  display: grid;
+  justify-items: center;
+  padding-block: 1rem 2rem;
+  touch-action: pan-y;
 }
 
 .element {
-  position: absolute;
-  top: 0;
-  left: 50%;
+  grid-area: 1 / 1;
   width: min(86%, 440px);
-  height: 100%;
-  margin-left: calc(min(86%, 440px) / -2);
   transition: transform 0.6s ease, opacity 0.6s ease;
   transform-style: preserve-3d;
 }
@@ -26,14 +26,14 @@
 
 .element[data-position='-1'] {
   z-index: 2;
-  transform: translateX(-72%) rotateY(30deg) scale(0.82);
+  transform: translateX(-60%) rotateY(30deg) scale(0.82);
   opacity: 0.7;
   cursor: pointer;
 }
 
 .element[data-position='1'] {
   z-index: 2;
-  transform: translateX(72%) rotateY(-30deg) scale(0.82);
+  transform: translateX(60%) rotateY(-30deg) scale(0.82);
   opacity: 0.7;
   cursor: pointer;
 }
@@ -49,7 +49,6 @@
   align-items: center;
   justify-content: center;
   gap: 1rem;
-  margin-top: 2rem;
   font-weight: 600;
 }
 
@@ -77,7 +76,6 @@
 @media (min-width: 900px) {
   .element {
     width: 460px;
-    margin-left: -230px;
   }
 
   .element[data-position='-1'] {
@@ -89,7 +87,8 @@
   }
 }
 
-@media (max-width: 600px) {
+/* Petit écran : une seule carte visible, on glisse du doigt. */
+@media (max-width: 899px) {
   .element[data-position='-1'],
   .element[data-position='1'] {
     opacity: 0;

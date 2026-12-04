@@ -14,7 +14,7 @@ export default function Header() {
     <header className={styles.entete}>
       <div className={`conteneur ${styles.barre}`}>
         <Link href="/" className={styles.marque} onClick={() => setOuvert(false)}>
-          <Image src="/logo.png" alt="" width={48} height={48} />
+          <Image src="/logo-emblem.png" alt="" width={64} height={46} />
           <span>
             {site.nom}
             <small>Section CIV</small>

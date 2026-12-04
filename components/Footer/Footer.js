@@ -10,7 +10,7 @@ export default function Footer() {
     <footer className={styles.pied}>
       <div className={`conteneur ${styles.colonnes}`}>
         <div>
-          <Image src="/logo.png" alt="" width={72} height={72} className={styles.logo} />
+          <Image src="/logo-emblem.png" alt="" width={110} height={79} className={styles.logo} />
           <strong>{site.nomComplet}</strong>
           <p>{site.section}</p>
         </div>

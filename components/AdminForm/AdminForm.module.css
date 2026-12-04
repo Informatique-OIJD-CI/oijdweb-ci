@@ -24,7 +24,7 @@
 }
 
 .element {
-  border-left: 4px solid var(--vert);
+  border: 1px solid var(--bordure);
   background: var(--fond-doux);
   padding: 1rem 1.25rem;
 }
