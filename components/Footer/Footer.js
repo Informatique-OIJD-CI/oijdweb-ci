@@ -25,7 +25,7 @@ export default function Footer() {
       <div className="pied-mot" aria-hidden="true">OIJD</div>
       <div className="pied-bas"><div className="conteneur" style={{ display: 'flex', flexWrap: 'wrap', gap: '.6rem 1.5rem', justifyContent: 'space-between', alignItems: 'center' }}>
         <span>© 2026 OIJD-CIV · Association apolitique, non confessionnelle et à but non lucratif</span>
-        <Link href="/admin"><FiLock aria-hidden="true" /> Espace admin</Link>
+        <a href="/admin" rel="nofollow"><FiLock aria-hidden="true" /> Espace admin</a>
       </div></div>
     </footer>
   )
