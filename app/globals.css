@@ -123,3 +123,41 @@ a.fx-chip{text-decoration:none}a.fx-chip:hover{border-color:var(--orange);backgr
 .pied-bas a{color:var(--ink);font-weight:700;text-decoration:none;display:inline-flex;gap:.4rem;align-items:center;padding:.35rem .85rem;border:1px solid #c9d8cd;border-radius:999px;background:#fff}
 .pied-bas a:hover{background:var(--ink);color:#fff}
 @media(prefers-reduced-motion:reduce){[data-r]{opacity:1;transform:none;filter:none;transition:none}*{animation:none!important}}
+/* Hero immersif : carrousel photo plein écran */
+.hero-im{position:relative;min-height:100svh;color:#fff;overflow:hidden;background:#06210f;display:flex;flex-direction:column;justify-content:flex-end;padding:6.5rem 0 1.6rem;touch-action:pan-y}
+.hero-im-fond,.hero-im-slide{position:absolute;inset:0}
+.hero-im-slide{opacity:0;transition:opacity 1.3s ease}
+.hero-im-slide.actif{opacity:1}
+.hero-im-slide img{object-fit:cover}
+.hero-im-slide.actif img{animation:hero-kb 9s ease-out forwards}
+@keyframes hero-kb{from{transform:scale(1)}to{transform:scale(1.12)}}
+.hero-im::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,22,12,.82) 0%,rgba(3,22,12,.45) 55%,rgba(3,22,12,.1) 100%),linear-gradient(0deg,rgba(3,22,12,.85) 0%,transparent 45%);pointer-events:none}
+.hero-im>*:not(.hero-im-fond){position:relative;z-index:2}
+.hero-im-contenu{margin-bottom:auto;padding-top:5vh;max-width:var(--largeur)}
+.hero-im-tag{display:inline-block;padding:.38rem .9rem;border:1px solid rgba(255,255,255,.35);border-radius:999px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);font-size:.74rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.hero-im h1{color:#fff;font-size:clamp(2.3rem,5.6vw,4.6rem);line-height:1.02;letter-spacing:-.04em;margin:1.1rem 0;max-width:14ch}
+.hero-im h1 em{font-style:normal;color:#ffa149}
+.hero-im p{color:#e4efe8;font-size:clamp(1rem,1.6vw,1.2rem);max-width:48ch}
+.hero-im-ghost{display:inline-flex;align-items:center;padding:.8rem 1.5rem;border-radius:999px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.1);backdrop-filter:blur(8px);color:#fff;font-weight:600;font-size:.95rem;text-decoration:none;transition:.3s}
+.hero-im-ghost:hover{background:#fff;color:#06210f}
+.hero-im-bas{display:flex;align-items:flex-end;justify-content:space-between;gap:1.5rem;margin:2.5rem auto 1.2rem}
+.hero-im-legende{display:grid;gap:.15rem;max-width:34ch}
+.hero-im-legende span{font-size:.78rem;letter-spacing:.2em;color:#ffa149;font-weight:700}
+.hero-im-legende strong{font-family:var(--police-titre),sans-serif;font-size:clamp(1.2rem,2.2vw,1.7rem);animation:hero-in .7s both}
+.hero-im-legende small{color:#d3e4d9;font-size:.9rem}
+@keyframes hero-in{from{opacity:0;transform:translateY(14px)}}
+.hero-im-rail{display:flex;gap:.6rem;margin-left:auto}
+.hero-im-rail button{position:relative;width:118px;aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,.4);padding:0;cursor:pointer;opacity:.85;transition:.3s;background:#000}
+.hero-im-rail button:hover{opacity:1;border-color:#ff7a00;transform:translateY(-4px)}
+.hero-im-rail img{object-fit:cover}
+.hero-im-ctrl{display:flex;gap:.5rem}
+.hero-im-ctrl button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.12);backdrop-filter:blur(8px);color:#fff;font-size:1.2rem;cursor:pointer;display:grid;place-items:center;transition:.3s}
+.hero-im-ctrl button:hover{background:#ff7a00;border-color:#ff7a00;color:#1a0d00}
+.hero-im-barres{display:flex;gap:.4rem}
+.hero-im-barres button{flex:1;height:18px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center}
+.hero-im-barres span{display:block;width:100%;height:3px;border-radius:3px;background:rgba(255,255,255,.3);position:relative;overflow:hidden}
+.hero-im-barres button.fait span{background:#fff}
+.hero-im-barres span.actif::after{content:"";position:absolute;inset:0;background:#ff7a00;transform-origin:left;animation:hero-prog linear forwards;animation-duration:inherit;animation-play-state:inherit}
+@keyframes hero-prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:900px){.hero-im-rail{display:none}.hero-im-bas{align-items:center}}
+@media(prefers-reduced-motion:reduce){.hero-im-slide.actif img{animation:none}}

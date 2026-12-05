@@ -1,19 +1,29 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import FxHero, { Cartes, Marquee, Stats, Titre } from '@/components/FxHero/FxHero'
+import HeroImmersif from '@/components/HeroImmersif/HeroImmersif'
+import { Cartes, Marquee, Stats, Titre } from '@/components/FxHero/FxHero'
 import { actualites } from '@/data/actualites'
 import { departements } from '@/data/departements'
 import { imageParDefaut, images } from '@/data/images'
 import { membres, bureaux } from '@/data/membres'
-import { accroche, axes, partenairesNet, ped, programmes, reseau, stats, tarifs, valeurs } from '@/data/netlify'
+import { axes, partenairesNet, ped, programmes, reseau, stats, tarifs, valeurs } from '@/data/netlify'
 import { site } from '@/data/site'
 import { typeDe, typesActu } from '@/data/types'
 import { formatDate } from '@/lib/format'
 
+const slidesHero = [
+  { src: '/images/groupe-jeunes.webp', titre: 'Une jeunesse unie', legende: 'Les membres de l’OIJD-CIV réunis autour d’une même vision.' },
+  { src: '/images/simulation-diplomatique.webp', titre: 'Model of United Nations', legende: 'Négocier, débattre et rédiger des résolutions.' },
+  { src: '/images/conference-puissance.webp', titre: 'Conférences et débats', legende: 'Des panels sur les grands enjeux internationaux.' },
+  { src: '/images/atelier-formation.webp', titre: 'Formations', legende: 'Des ateliers pour acquérir de vraies compétences.' },
+  { src: '/images/rencontre-groupe.webp', titre: 'Une communauté engagée', legende: 'Des rencontres qui renforcent le réseau.' },
+  { src: '/images/fabrique-diplomatie.webp', titre: 'La Fabrique Diplomatie', legende: 'Apprendre la diplomatie par la pratique.' },
+]
+
 export default function Accueil() {
   const presidents = membres.filter((m) => m.niveau === 'presidence')
   return (<>
-    <FxHero accueil tag="Section Côte d’Ivoire · Jeunesse diplomatique" titre={<>Penser <em>globalement.</em> Agir localement.</>} texte={accroche.texte} cta={[['Devenir membre', '/adhesion'], ['Découvrir l’OIJD', '/organisation']]} />
+    <HeroImmersif slides={slidesHero} />
     <Marquee mots={reseau} />
 
     <section className="fx-sec"><div className="conteneur">
