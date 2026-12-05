@@ -1,0 +1,151 @@
+/* Le cadre porte la perspective ; la carte porte l'inclinaison. */
+.cadre {
+  perspective: 1100px;
+  height: 100%;
+}
+
+.carte {
+  --rx: 0;
+  --ry: 0;
+  --px: 0;
+  --py: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-top: 5px solid var(--t);
+  transform: rotateX(calc(var(--rx) * 1deg)) rotateY(calc(var(--ry) * 1deg));
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
+}
+
+@media (hover: hover) {
+  .carte:hover {
+    box-shadow: 0 22px 40px -22px rgba(6, 61, 32, 0.5);
+  }
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--fond-doux);
+}
+
+.photo img {
+  object-fit: cover;
+  object-position: 50% 35%;
+  transform: scale(1.08) translate(calc(var(--px) * 1px), calc(var(--py) * 1px));
+  transition: transform 0.25s ease-out;
+}
+
+.type {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.7rem;
+  background: var(--t);
+  color: var(--ts);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  transform: translateZ(30px);
+}
+
+.texte {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.texte h3 {
+  font-size: 1.25rem;
+}
+
+.resume {
+  color: var(--texte-doux);
+  font-size: 0.97rem;
+}
+
+.limite {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-left: 0.75rem;
+  font-weight: 700;
+  color: var(--orange-fonce);
+}
+
+.limiteClose {
+  color: var(--texte-doux);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  transform: translateZ(24px);
+}
+
+.lire {
+  font-weight: 700;
+  color: var(--vert-fonce);
+}
+
+.ferme,
+.brouillon {
+  margin-top: auto;
+  font-size: 0.9rem;
+  color: var(--texte-doux);
+}
+
+@media (min-width: 900px) {
+  .grandeCadre {
+    grid-column: 1 / -1;
+  }
+
+  .grande {
+    flex-direction: row;
+  }
+
+  .grande .photo {
+    flex: 1.5;
+    aspect-ratio: auto;
+    min-height: 360px;
+  }
+
+  .grande .texte {
+    flex: 1;
+    justify-content: center;
+    padding: 2rem;
+  }
+
+  .grande .texte h3 {
+    font-size: 1.75rem;
+  }
+
+  .grande .actions {
+    margin-top: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carte,
+  .photo img {
+    transform: none !important;
+  }
+}

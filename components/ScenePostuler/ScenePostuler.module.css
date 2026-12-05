@@ -1,0 +1,166 @@
+.scene {
+  --mx: 0;
+  --my: 0;
+  position: relative;
+  overflow: hidden;
+  background: var(--fond-doux);
+  padding-block: clamp(2rem, 5vw, 4rem) var(--espace-section);
+}
+
+/* Mot géant du type, derrière tout : il glisse à la souris pour donner de la profondeur. */
+.mot {
+  position: absolute;
+  top: 6%;
+  left: 0;
+  font-family: var(--police-titre), Georgia, serif;
+  font-size: clamp(5rem, 20vw, 16rem);
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  color: color-mix(in srgb, var(--t) 16%, transparent);
+  transform: translate3d(calc(var(--mx) * -40px), calc(var(--my) * -20px), 0);
+  transition: transform 0.3s ease-out;
+  pointer-events: none;
+  user-select: none;
+}
+
+.grille {
+  position: relative;
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .grille {
+    grid-template-columns: minmax(300px, 420px) 1fr;
+    gap: 4rem;
+  }
+
+  .colonne {
+    position: sticky;
+    top: calc(var(--haut-entete) + 1.5rem);
+  }
+}
+
+.colonne {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.retour {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.perspective {
+  perspective: 1200px;
+}
+
+.carte {
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  border-top: 5px solid var(--t);
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--mx) * 12deg)) rotateX(calc(var(--my) * -9deg));
+  transition: transform 0.3s ease-out;
+  box-shadow: 0 30px 50px -30px rgba(6, 61, 32, 0.55);
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.photo img {
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+
+.type {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.7rem;
+  background: var(--t);
+  color: var(--ts);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  transform: translateZ(30px);
+}
+
+.texte {
+  padding: 1.1rem 1.25rem 1.3rem;
+  transform: translateZ(14px);
+}
+
+.texte h2 {
+  font-size: 1.2rem;
+}
+
+.texte p {
+  margin: 0;
+  color: var(--texte-doux);
+  font-size: 0.97rem;
+}
+
+.enveloppe {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .enveloppe {
+    display: block;
+    padding-top: 0.5rem;
+  }
+}
+
+.formulaire h1 {
+  margin-top: 0;
+  font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.limite,
+.clos {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 700;
+}
+
+.limite {
+  color: var(--orange-fonce);
+}
+
+.fermeture {
+  max-width: 640px;
+  padding: 1.5rem;
+  border: 1px solid var(--bordure);
+  background: var(--blanc);
+}
+
+.fermeture p:last-child {
+  margin-bottom: 0;
+}
+
+/* Le formulaire reste lisible sur le fond : champs blancs, colonne de 640 px. */
+@media (prefers-reduced-motion: reduce) {
+  .carte,
+  .mot {
+    transform: none !important;
+  }
+}

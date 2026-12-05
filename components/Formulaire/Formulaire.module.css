@@ -1,82 +1,12 @@
-.formulaire {
-  display: grid;
-  gap: 1.1rem;
-  max-width: 640px;
-}
-
-.champ {
-  display: grid;
-  gap: 0.35rem;
-}
-
-.champ label {
-  font-weight: 600;
-}
-
-.champ input,
-.champ select,
-.champ textarea {
-  width: 100%;
-  padding: 0.7rem 0.8rem;
-  border: 1px solid var(--bordure);
-  background: var(--blanc);
-  color: var(--texte);
-  font: inherit;
-}
-
-.champ input:focus,
-.champ select:focus,
-.champ textarea:focus {
-  border-color: var(--vert);
-  outline: 3px solid var(--orange);
-  outline-offset: 0;
-}
-
-.champ [aria-invalid='true'] {
-  border-color: #b3261e;
-}
-
-.erreur {
-  margin: 0;
-  color: #b3261e;
-  font-size: 0.9375rem;
-  font-weight: 600;
-}
-
-.erreurGenerale {
-  margin: 0;
-  padding: 0.8rem 1rem;
-  border: 1px solid #b3261e;
-  background: #fbeceb;
-  color: #7a1913;
-  font-weight: 600;
-}
-
-.note {
-  margin: 0;
-  color: var(--texte-doux);
-  font-size: 0.9375rem;
-}
-
-.succes {
-  max-width: 640px;
-  padding: 1.5rem;
-  border: 1px solid var(--vert);
-  background: var(--vert-clair);
-  color: var(--vert-fonce);
-  font-weight: 600;
-}
-
-/* Champ piège : hors de l'écran, mais présent dans la page */
-.piege {
-  position: absolute;
-  left: -9999px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
-.formulaire button:disabled {
-  opacity: 0.6;
-  cursor: wait;
-}
+.formulaire{display:grid;gap:1.1rem}
+.champ{display:grid;gap:.4rem}
+.champ label{color:#fff;font-weight:600;font-size:.95rem}
+.champ input,.champ select,.champ textarea{width:100%;background:#0a120d;color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:.95rem 1.1rem;font:inherit;transition:.25s}
+.champ input:focus,.champ select:focus,.champ textarea:focus{outline:0;border-color:#ff7a00;box-shadow:0 0 0 4px rgba(255,122,0,.2)}
+.champ textarea{resize:vertical}
+.erreur,.erreurGenerale{color:#ff9a9a;margin:0;font-size:.9rem}
+.erreurGenerale{background:rgba(255,80,80,.12);border:1px solid rgba(255,120,120,.4);padding:.8rem 1rem;border-radius:14px}
+.note{margin:0;font-size:.85rem;color:#b9c9bf}
+.piege{position:absolute;left:-9999px;height:0;overflow:hidden}
+.succes{padding:2rem;border-radius:24px;background:rgba(39,211,107,.12);border:1px solid #27d36b}
+.succes p{color:#fff;font-size:1.2rem}

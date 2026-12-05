@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from 'react'
 import { images } from '@/data/images'
+import { ordreTypes, typesActu } from '@/data/types'
 import { ecrireBrouillons, lireBrouillons } from '@/lib/storage'
 import styles from './AdminForm.module.css'
 
-const VIDE = { titre: '', categorie: 'Institutionnel', date: '', image: 'groupe', resume: '' }
-const CATEGORIES = ['Institutionnel', 'Événement', 'Conférence', 'Formation', 'Partenariat', 'Appels']
+const VIDE = { titre: '', type: 'institutionnel', date: '', limite: '', image: 'groupe', resume: '' }
 
 export default function AdminForm() {
   const [champs, setChamps] = useState(VIDE)
@@ -26,8 +26,10 @@ export default function AdminForm() {
     const nouvelle = {
       id: `n-${Date.now()}`,
       titre: champs.titre.trim(),
-      categorie: champs.categorie,
+      type: champs.type,
+      categorie: typesActu[champs.type].label,
       date: champs.date,
+      ...(champs.limite ? { limite: champs.limite } : {}),
       image: champs.image,
       resume: champs.resume.trim(),
       contenu: [champs.resume.trim()],
@@ -57,16 +59,22 @@ export default function AdminForm() {
           <input name="titre" value={champs.titre} onChange={changer} maxLength={120} required />
         </label>
         <label>
-          Catégorie
-          <select name="categorie" value={champs.categorie} onChange={changer}>
-            {CATEGORIES.map((c) => (
-              <option key={c}>{c}</option>
+          Type (choisit le formulaire)
+          <select name="type" value={champs.type} onChange={changer}>
+            {ordreTypes.map((t) => (
+              <option key={t} value={t}>
+                {typesActu[t].label}
+              </option>
             ))}
           </select>
         </label>
         <label>
           Date
           <input name="date" type="date" value={champs.date} onChange={changer} required />
+        </label>
+        <label>
+          Date limite (facultatif : le formulaire se ferme après)
+          <input name="limite" type="date" value={champs.limite} onChange={changer} />
         </label>
         <label>
           Photo

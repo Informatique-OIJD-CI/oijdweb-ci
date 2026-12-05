@@ -1,0 +1,127 @@
+.scene {
+  --face: 150px;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.perspective {
+  perspective: 1000px;
+  height: 190px;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.anneau {
+  position: relative;
+  width: var(--face);
+  height: 100%;
+  margin-inline: auto;
+  transform-style: preserve-3d;
+  transform: translateZ(calc(var(--rayon) * -1)) rotateY(var(--angle));
+  transition: transform 0.8s cubic-bezier(0.4, 0, 0.15, 1);
+}
+
+.slot {
+  position: absolute;
+  inset: 20px 0;
+  backface-visibility: hidden;
+}
+
+.face {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  height: 100%;
+  padding: 0.75rem;
+  border: 2px solid var(--t);
+  background: var(--t);
+  color: var(--ts);
+  font: inherit;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 0.4s ease;
+}
+
+.face[data-actif='true'] {
+  opacity: 1;
+}
+
+.face:hover {
+  opacity: 0.85;
+}
+
+.nom {
+  font-family: var(--police-titre), Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.nombre {
+  font-size: 0.875rem;
+  font-weight: 700;
+  opacity: 0.85;
+}
+
+.fleche {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--vert-fonce);
+  background: var(--blanc);
+  color: var(--vert-fonce);
+  cursor: pointer;
+}
+
+.fleche:hover {
+  background: var(--vert-fonce);
+  color: var(--blanc);
+}
+
+@media (max-width: 600px) {
+  .scene {
+    --face: 124px;
+  }
+
+  .perspective {
+    height: 170px;
+  }
+}
+
+/* Moins d'animations : les types s'affichent à plat, en liste qui passe à la ligne. */
+.plat .perspective {
+  height: auto;
+  overflow: visible;
+}
+
+.plat .anneau {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+  width: auto;
+  transform: none;
+}
+
+.plat .slot {
+  position: static;
+  inset: auto;
+}
+
+.plat .face {
+  grid-auto-flow: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.9rem;
+  opacity: 0.65;
+}
+
+.plat .face[data-actif='true'] {
+  opacity: 1;
+}

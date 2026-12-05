@@ -4,17 +4,21 @@ export const site = {
   nomComplet: 'Organisation Internationale de la Jeunesse Diplomatique',
   section: 'Section Côte d’Ivoire',
   slogan: 'Jeunesse, diplomatie et engagement pour un avenir responsable.',
-  email: 'contact@oijd-civ.org',
+  email: 'oijdciv@gmail.com',
+  telephone: '+225 07 58 98 26 32',
+  adresse: 'Université Ephrata, Cocody Riviera Faya, Abidjan',
   ville: 'Abidjan, Côte d’Ivoire',
   reseau: '@oijd.civ',
 }
 
 export const navigation = [
   { label: 'Accueil', href: '/' },
-  { label: 'Départements', href: '/departements' },
-  { label: 'Bureau', href: '/bureau' },
+  { label: 'L’Organisation', href: '/organisation' },
+  { label: 'Gouvernance', href: '/gouvernance' },
+  { label: 'Programmes', href: '/programmes' },
+  { label: 'PED 2026-2027', href: '/ped' },
   { label: 'Actualités', href: '/actualites' },
-  { label: 'Événements', href: '/evenements' },
-  { label: "Appels d'offres", href: '/appels-doffres' },
-  { label: 'Bénévolat', href: '/benevolat' },
+  { label: 'Appels', href: '/appels-doffres' },
+  { label: 'Contact', href: '/contact' },
+  { label: 'Adhérer', href: '/adhesion' },
 ]

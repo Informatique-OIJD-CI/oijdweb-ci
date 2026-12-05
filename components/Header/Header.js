@@ -1,50 +1,29 @@
 'use client'
-
 import Image from 'next/image'
 import Link from 'next/link'
 import { useState } from 'react'
 import { FiMenu, FiX } from 'react-icons/fi'
 import { navigation, site } from '@/data/site'
-import styles from './Header.module.css'
 
 export default function Header() {
   const [ouvert, setOuvert] = useState(false)
-
+  const liens = navigation.filter((l) => l.href !== '/adhesion')
   return (
-    <header className={styles.entete}>
-      <div className={`conteneur ${styles.barre}`}>
-        <Link href="/" className={styles.marque} onClick={() => setOuvert(false)}>
-          <Image src="/logo-emblem.png" alt="" width={64} height={46} />
-          <span>
-            {site.nom}
-            <small>Section CIV</small>
-          </span>
+    <header className="nav">
+      <div className="nav-in">
+        <Link href="/" className="nav-logo" onClick={() => setOuvert(false)}>
+          <Image src="/logo-emblem.png" alt="" width={44} height={32} priority />
+          <span>{site.nom}<small>SECTION CIV</small></span>
         </Link>
-
-        <button
-          type="button"
-          className={styles.burger}
-          aria-expanded={ouvert}
-          aria-controls="menu-principal"
-          aria-label={ouvert ? 'Fermer le menu' : 'Ouvrir le menu'}
-          onClick={() => setOuvert(!ouvert)}
-        >
+        <nav aria-label="Navigation principale" className={`nav-links ${ouvert ? 'open' : ''}`}>
+          {liens.map((l) => <Link key={l.href} href={l.href} onClick={() => setOuvert(false)}>{l.label}</Link>)}
+          <Link href="/adhesion" onClick={() => setOuvert(false)} style={{ color: '#ff7a00' }}>Adhérer</Link>
+        </nav>
+        <Link href="/adhesion" className="nav-cta">Adhérer</Link>
+        <button type="button" className="nav-burger" aria-expanded={ouvert} aria-label={ouvert ? 'Fermer le menu' : 'Ouvrir le menu'} onClick={() => setOuvert(!ouvert)}>
           {ouvert ? <FiX size={26} /> : <FiMenu size={26} />}
         </button>
-
-        <nav
-          id="menu-principal"
-          aria-label="Navigation principale"
-          className={`${styles.menu} ${ouvert ? styles.menuOuvert : ''}`}
-        >
-          {navigation.map((lien) => (
-            <Link key={lien.href} href={lien.href} onClick={() => setOuvert(false)}>
-              {lien.label}
-            </Link>
-          ))}
-        </nav>
       </div>
-      <div className={styles.ruban} aria-hidden="true" />
     </header>
   )
 }

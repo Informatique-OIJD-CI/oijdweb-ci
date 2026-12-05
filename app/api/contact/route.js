@@ -1,6 +1,7 @@
 // Reçoit les formulaires du site et les transmet à l'équipe de l'OIJD
 // (Telegram, Discord, WhatsApp ou e-mail : voir lib/notifier.js et .env.example).
 import { NextResponse } from 'next/server'
+import { actualites } from '@/data/actualites'
 import { formulaires } from '@/data/formulaires'
 import { site } from '@/data/site'
 import { peutEnvoyer, peutEnvoyerGlobal } from '@/lib/envois'
@@ -93,11 +94,16 @@ export async function POST(request) {
   }
 
   // 7. Construction et envoi du message (texte brut uniquement, aucun HTML).
+  // L'actualité concernée est retrouvée côté serveur à partir de son identifiant :
+  // un visiteur ne peut donc pas écrire de texte libre dans l'objet du message.
+  const actu = typeof corps.actualite === 'string' ? actualites.find((a) => a.id === corps.actualite) : null
+
   const lignes = config.champs
     .filter((c) => donnees[c.nom])
     .map((c) => (c.type === 'textarea' ? `${c.label} :\n${donnees[c.nom]}` : `${c.label} : ${donnees[c.nom]}`))
+  if (actu) lignes.unshift(`Actualité concernée : ${actu.titre} (/actualites/${actu.id})`)
 
-  const sujet = `[Site ${site.nom}] ${config.objet}${donnees.sujet ? `, ${donnees.sujet}` : ''}`
+  const sujet = `[Site ${site.nom}] ${config.objet}${actu ? ` : ${actu.titre}` : ''}${donnees.sujet ? `, ${donnees.sujet}` : ''}`
   const date = new Date().toLocaleString('fr-FR', { timeZone: 'Africa/Abidjan' })
   const texte = `${lignes.join('\n\n')}\n\n---\nEnvoyé depuis le site le ${date}`
   const replyTo = donnees.email

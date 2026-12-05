@@ -1,12 +1,14 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { formulaires } from '@/data/formulaires'
 import styles from './Formulaire.module.css'
 
-// Formulaire envoyé par e-mail à l'OIJD. Props : type ('contact', 'benevolat' ou 'appel').
+// Formulaire envoyé par e-mail à l'OIJD.
+// Props : type (clé de data/formulaires.js), actualite (id de l'actualité concernée, facultatif),
+// onEtat (appelé avec 'repos', 'envoi', 'ok' ou 'erreur' : sert à animer l'enveloppe 3D).
 // Les champs se règlent dans data/formulaires.js.
-export default function Formulaire({ type }) {
+export default function Formulaire({ type, actualite, onEtat }) {
   const config = formulaires[type]
   const vide = Object.fromEntries(config.champs.map((c) => [c.nom, '']))
 
@@ -14,6 +16,10 @@ export default function Formulaire({ type }) {
   const [etat, setEtat] = useState('repos') // repos, envoi, ok ou erreur
   const [message, setMessage] = useState('')
   const [erreurs, setErreurs] = useState({})
+
+  useEffect(() => {
+    onEtat?.(etat)
+  }, [etat, onEtat])
 
   function changer(e) {
     setValeurs({ ...valeurs, [e.target.name]: e.target.value })
@@ -30,7 +36,7 @@ export default function Formulaire({ type }) {
       const reponse = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ type, ...valeurs, siteweb: piege }),
+        body: JSON.stringify({ type, actualite, ...valeurs, siteweb: piege }),
       })
       const resultat = await reponse.json().catch(() => ({}))
 
@@ -53,7 +59,7 @@ export default function Formulaire({ type }) {
       <div className={styles.succes} role="status">
         <p>{config.succes}</p>
         <button type="button" className="boutonContour" onClick={() => setEtat('repos')}>
-          Envoyer un autre message
+          {actualite ? 'Envoyer une autre réponse' : 'Envoyer un autre message'}
         </button>
       </div>
     )

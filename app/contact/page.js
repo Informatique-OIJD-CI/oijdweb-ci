@@ -1,56 +1,16 @@
-import { FiClock, FiMail, FiMapPin, FiPhone } from 'react-icons/fi'
+import FxHero from '@/components/FxHero/FxHero'
 import Formulaire from '@/components/Formulaire/Formulaire'
-import PageHeader from '@/components/PageHeader/PageHeader'
 import { site } from '@/data/site'
-import styles from './contact.module.css'
-
 export const metadata = { title: 'Contact' }
-
-export default function Contact() {
-  return (
-    <>
-      <PageHeader titre="Nous contacter" intro="Une question, un projet de partenariat, une demande d’information ? Écrivez-nous." />
-
-      <div className={`conteneur ${styles.page}`}>
-        <aside className={styles.infos}>
-          <h2>Coordonnées</h2>
-          <ul>
-            <li>
-              <FiMapPin aria-hidden="true" />
-              <span>
-                <strong>Adresse</strong>
-                {site.adresse}
-              </span>
-            </li>
-            <li>
-              <FiMail aria-hidden="true" />
-              <span>
-                <strong>E-mail</strong>
-                <a href={`mailto:${site.email}`}>{site.email}</a>
-              </span>
-            </li>
-            <li>
-              <FiPhone aria-hidden="true" />
-              <span>
-                <strong>Téléphone</strong>
-                {site.telephone}
-              </span>
-            </li>
-            <li>
-              <FiClock aria-hidden="true" />
-              <span>
-                <strong>Délai de réponse</strong>
-                Nous répondons dès que possible.
-              </span>
-            </li>
-          </ul>
-        </aside>
-
-        <section>
-          <h2>Écrivez-nous</h2>
-          <Formulaire type="contact" />
-        </section>
+export default function Page() {
+  return (<>
+    <FxHero tag="Contact" titre="Parlons-nous." texte="Une question, un projet de partenariat, une demande d’information ? Votre message arrive directement dans la boîte e-mail de l’OIJD-CIV." />
+    <section className="fx-sec" style={{ paddingTop: 0 }}><div className="conteneur fx-split">
+      <div>
+        {[['E-mail', site.email, `mailto:${site.email}`], ['Téléphone', site.telephone, `tel:${site.telephone.replace(/\s/g, '')}`], ['Siège', site.adresse]].map(([t, v, h]) => (
+          <div key={t} className="fx-card" data-r style={{ marginBottom: '1rem' }}><span className="fx-kicker">{t}</span>{h ? <a href={h} style={{ fontSize: '1.3rem', color: '#fff', fontWeight: 700 }}>{v}</a> : <p style={{ color: '#fff', fontSize: '1.3rem', fontWeight: 700, margin: 0 }}>{v}</p>}</div>))}
       </div>
-    </>
-  )
+      <div className="fx-card" data-r><Formulaire type="contact" /></div>
+    </div></section>
+  </>)
 }

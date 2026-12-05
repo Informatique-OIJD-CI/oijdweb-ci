@@ -1,168 +1,108 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import * as Icones from 'react-icons/fi'
-import Chapitres from '@/components/Chapitres/Chapitres'
-import Compteur from '@/components/Compteur/Compteur'
-import Cylindre3D from '@/components/Cylindre3D/Cylindre3D'
-import EventList from '@/components/EventList/EventList'
-import FlipCard from '@/components/FlipCard/FlipCard'
-import GlobeScroll from '@/components/GlobeScroll/GlobeScroll'
-import HeroCarousel from '@/components/HeroCarousel/HeroCarousel'
-import NewsCoverflow from '@/components/NewsCoverflow/NewsCoverflow'
-import SectionTitle from '@/components/SectionTitle/SectionTitle'
-import { chiffres, motPresident, partenaires, piliers } from '@/data/accueil'
-import { appelsOffres } from '@/data/appels'
+import FxHero, { Cartes, Marquee, Stats, Titre } from '@/components/FxHero/FxHero'
+import { actualites } from '@/data/actualites'
 import { departements } from '@/data/departements'
-import { images } from '@/data/images'
-import styles from './accueil.module.css'
+import { imageParDefaut, images } from '@/data/images'
+import { membres, bureaux } from '@/data/membres'
+import { accroche, axes, partenairesNet, ped, programmes, reseau, stats, tarifs, valeurs } from '@/data/netlify'
+import { site } from '@/data/site'
+import { typeDe, typesActu } from '@/data/types'
+import { formatDate } from '@/lib/format'
 
 export default function Accueil() {
-  return (
-    <>
-      <HeroCarousel />
+  const presidents = membres.filter((m) => m.niveau === 'presidence')
+  return (<>
+    <FxHero accueil tag="Section Côte d’Ivoire · Jeunesse diplomatique" titre={<>Penser <em>globalement.</em> Agir localement.</>} texte={accroche.texte} cta={[['Devenir membre', '/adhesion'], ['Découvrir l’OIJD', '/organisation']]} />
+    <Marquee mots={reseau} />
 
-      <section className={styles.chiffres} aria-label="L’OIJD en chiffres">
-        <ul className={`conteneur ${styles.chiffresListe}`}>
-          {chiffres.map((c) => (
-            <li key={c.libelle}>
-              <strong>
-                <Compteur valeur={c.valeur} />
-              </strong>
-              <span>{c.libelle}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+    <section className="fx-sec"><div className="conteneur">
+      <Titre k="L’OIJD-CIV en chiffres">Une jeune section, <em>une grande ambition</em></Titre>
+      <div style={{ marginTop: '3rem' }}><Stats items={stats.map((s) => [s.v, s.l, s.s])} /></div>
+    </div></section>
 
-      <section className="section conteneur">
-        <div className={styles.mission}>
-          <div className={styles.cadrePhoto}>
-            <Image src={images.rencontre.src} alt={images.rencontre.alt} fill quality={90} sizes="(min-width: 900px) 45vw, 100vw" />
-          </div>
-          <div>
-            <SectionTitle titre="Qui sommes-nous ?" intro="Une jeunesse engagée pour la diplomatie et la coopération." />
-            <ul className={styles.piliers}>
-              {piliers.map((p) => {
-                const Icone = Icones[p.icone] || Icones.FiFlag
-                return (
-                  <li key={p.titre}>
-                    <Icone size={26} aria-hidden="true" />
-                    <div>
-                      <h3>{p.titre}</h3>
-                      <p>{p.texte}</p>
-                    </div>
-                  </li>
-                )
-              })}
-            </ul>
-          </div>
-        </div>
-      </section>
+    <section className="fx-sec" style={{ paddingTop: 0 }}><div className="conteneur">
+      <Titre k="La Présidence">Une vision, <em>deux échelles</em></Titre>
+      <div className="fx-grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(300px,1fr))' }}>
+        {presidents.map((m, i) => (
+          <article key={m.id} className="fx-card" data-r style={{ '--d': `${i * 0.1}s`, padding: 0, overflow: 'hidden' }}>
+            <div style={{ position: 'relative', aspectRatio: '4/3.3' }}><Image src={m.photo} alt={m.nom} fill sizes="(min-width:900px) 40vw,100vw" style={{ objectFit: 'cover', objectPosition: 'top' }} /></div>
+            <div style={{ padding: '1.6rem' }}><span className="puce">{i ? 'Présidence de la Section CIV' : 'Présidence internationale'}</span><h3 style={{ marginTop: '.8rem' }}>{m.nom}</h3><p style={{ margin: 0 }}>{m.fonction}</p></div>
+          </article>))}
+      </div>
+      <p className="fx-lead" data-r style={{ marginTop: '2.5rem', fontSize: '1.6rem', color: '#fff' }}>« Passer d’une logique d’activités à une logique d’institution. »</p>
+      <div className="fx-cta"><Link href="/gouvernance" className="bouton-contour">Rencontrer l’équipe dirigeante</Link></div>
+    </div></section>
 
-      <Cylindre3D />
+    <section className="fx-sec"><div className="conteneur">
+      <Titre k="Qui sommes-nous">Une plateforme de <em>formation</em> et d’action</Titre>
+      <p className="fx-lead" data-r style={{ marginTop: '1.5rem' }}>Un espace pour que les jeunes contribuent à un monde plus juste et plus pacifique.</p>
+      <Cartes items={valeurs} />
+    </div></section>
 
-      <GlobeScroll />
+    <section className="fx-sec" style={{ paddingTop: 0 }}><div className="conteneur">
+      <Titre k="Nos missions">Quatre axes <em>stratégiques</em></Titre>
+      <div className="fx-steps">{axes.map((a, i) => (
+        <article key={a[0]} className="fx-step" style={{ '--i': i }}><b>{a[0]}</b><div><h3>{a[1]}</h3><p>{a[2]}</p></div></article>))}</div>
+    </div></section>
 
-      <section className="section section-douce">
-        <div className="conteneur">
-          <SectionTitle
-            titre="Dernières actualités"
-            intro="Les communiqués et les temps forts de l’organisation."
-            lien="/actualites"
-            texteLien="Toutes les actualités"
-          />
-          <NewsCoverflow limite={5} />
-        </div>
-      </section>
+    <section className="fx-sec"><div className="conteneur">
+      <Titre k="Programme phare">Model of <em>United Nations</em></Titre>
+      <p className="fx-lead" data-r style={{ marginTop: '1.5rem' }}>Une simulation nationale des travaux de l’ONU, où les étudiants vivent de l’intérieur les mécanismes diplomatiques internationaux.</p>
+      <div className="fx-photo" data-r><Image src="/images/simulation-diplomatique.webp" alt="Simulation diplomatique" fill sizes="100vw" /></div>
+      <div className="fx-rows" data-r>{programmes.map((p, i) => (
+        <Link key={p[0]} href="/programmes" className="fx-row"><span>{String(i + 1).padStart(2, '0')}</span><div><h3>{p[0]}</h3></div><span aria-hidden="true">→</span></Link>))}</div>
+    </div></section>
 
-      <section className="section conteneur">
-        <SectionTitle
-          titre="Événements"
-          intro="Rencontres, conférences et formations."
-          lien="/evenements"
-          texteLien="Tous les événements"
-        />
-        <EventList limite={3} />
-      </section>
+    <section className="fx-sec" style={{ paddingTop: 0 }}><div className="conteneur">
+      <div className="fx-band" data-r>
+        <span className="fx-kicker">Programme Émergence Diplomatique · 2026-2027</span>
+        <h2>D’une logique d’activités à une logique <em>d’institution</em></h2>
+        <p className="fx-lead">{ped.intro}</p>
+        <div style={{ margin: '2.5rem 0' }}><Stats items={ped.stats} /></div>
+        <Link href="/ped" className="bouton">Explorer le PED →</Link>
+      </div>
+    </div></section>
 
-      <Chapitres />
+    <section className="fx-sec"><div className="conteneur">
+      <Titre k="Notre réseau">Un réseau international, <em>un ancrage national</em></Titre>
+      <p className="fx-lead" data-r style={{ marginTop: '1.5rem' }}>Née de sept pays fondateurs, la Section s’appuie sur des ambassades régionales pour rester proche des jeunes.</p>
+      <div data-r style={{ marginTop: '2rem' }}>{reseau.map((r) => <span key={r} className="fx-chip">{r}</span>)}</div>
+      <div className="fx-grid">{bureaux.map((b, i) => (
+        <div key={b.ville} className="fx-card" data-r style={{ '--d': `${i * 0.07}s` }}><span className="puce">{i ? 'Ambassade régionale' : 'Siège'}</span><h3>{b.ville}</h3><p>{i ? b.pays : b.role}</p></div>))}</div>
+    </div></section>
 
-      <section className="section section-douce">
-        <div className="conteneur">
-          <SectionTitle
-            titre="Appels et opportunités"
-            intro="Projets, candidatures et volontariats ouverts en ce moment."
-            lien="/appels-doffres"
-            texteLien="Voir tous les appels"
-          />
-          <div className="grille">
-            {appelsOffres.slice(0, 3).map((a) => (
-              <article key={a.id} className={styles.appel}>
-                <span className="puce">{a.type}</span>
-                <h3>{a.titre}</h3>
-                <p>{a.resume}</p>
-                <Link href="/appels-doffres" className={styles.appelLien}>
-                  {a.bouton}
-                </Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
+    <section className="fx-sec" style={{ paddingTop: 0 }}><div className="conteneur">
+      <Titre k="Notre structure">Des <em>départements</em> au service des membres</Titre>
+      <div data-r style={{ marginTop: '2rem' }}>{departements.map((d) => <Link key={d.id} href="/departements" className="fx-chip">{d.nom}</Link>)}</div>
+    </div></section>
 
-      <section className="section conteneur">
-        <SectionTitle
-          titre="Nos départements"
-          intro="Touchez une carte pour la retourner."
-          lien="/departements"
-          texteLien={`Les ${departements.length} départements`}
-        />
-        <div className="grille">
-          {departements.slice(0, 4).map((d) => (
-            <FlipCard key={d.id} titre={d.nom} icone={d.icone} resume={d.resume} details={d.missions} />
-          ))}
-        </div>
-      </section>
+    <section className="fx-sec" style={{ paddingTop: 0 }}><div className="conteneur">
+      <Titre k="À la une">Dernières <em>actualités</em></Titre>
+      <div className="fx-grid">{actualites.slice(0, 3).map((a, i) => {
+        const ph = images[a.image] || imageParDefaut
+        return (
+          <article key={a.id} className="fx-card" data-r style={{ '--d': `${i * 0.1}s` }}>
+            <Link href={`/actualites/${a.id}`} className="plein" aria-label={a.titre} />
+            <div className="img"><Image src={ph.src} alt={ph.alt} fill sizes="400px" /></div>
+            <span className="puce">{typesActu[typeDe(a)].label}</span><h3>{a.titre}</h3><p>{formatDate(a.date)}</p>
+          </article>)
+      })}</div>
+      <div className="fx-cta"><Link href="/actualites" className="bouton-contour">Toutes les actualités</Link></div>
+    </div></section>
 
-      <section className={`section section-douce ${styles.president}`}>
-        <figure className={`conteneur ${styles.citation}`}>
-          <div className={styles.monogramme} aria-hidden="true">
-            AG
-          </div>
-          <blockquote>{motPresident.texte}</blockquote>
-          <figcaption>
-            <strong>{motPresident.nom}</strong>
-            <span>{motPresident.titre}</span>
-          </figcaption>
-        </figure>
-      </section>
+    <section className="fx-sec" style={{ paddingTop: 0 }}>
+      <div className="conteneur"><Titre k="Ils nous font confiance">Associations, réseaux étudiants et <em>institutions</em></Titre></div>
+      <div style={{ marginTop: '3rem' }}><Marquee mots={partenairesNet} /></div>
+    </section>
 
-      <section className="section conteneur">
-        <SectionTitle titre="Nos partenaires" intro="Ils accompagnent la jeunesse diplomatique." />
-        <ul className={`grille ${styles.partenaires}`}>
-          {partenaires.map((p) => (
-            <li key={p.nom}>
-              <strong>{p.nom}</strong>
-              <span>{p.type}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className={styles.appelFinal}>
-        <div className={`conteneur ${styles.appelContenu}`}>
-          <h2>Engagez-vous avec l’OIJD</h2>
-          <p>Soumettez un dossier, rejoignez nos équipes de bénévoles ou suivez nos programmes.</p>
-          <div className={styles.actions}>
-            <Link href="/benevolat" className="bouton">
-              Devenir bénévole
-            </Link>
-            <Link href="/appels-doffres" className="bouton bouton-contour">
-              Voir les appels
-            </Link>
-          </div>
-        </div>
-      </section>
-    </>
-  )
+    <section className="fx-sec" style={{ paddingTop: 0 }}><div className="conteneur"><div className="fx-band" data-r>
+      <span className="fx-kicker">Adhésion</span>
+      <h2>Rejoignez la jeunesse <em>diplomatique</em></h2>
+      <p className="fx-lead">Étudiants, jeunes professionnels, passionnés de relations internationales : formations, simulations et réseau vous attendent.</p>
+      <div style={{ display: 'flex', gap: '3rem', flexWrap: 'wrap', margin: '2rem 0' }}>{tarifs.map(([p, u, l]) => <div key={l}><div className="fx-price">{p}<small>{u}</small></div><p>{l}</p></div>)}</div>
+      <div className="fx-cta"><Link href="/adhesion#formulaire" className="bouton">Demander l’adhésion</Link><Link href="/contact" className="bouton-contour">Proposer un partenariat</Link></div>
+      <p style={{ marginTop: '2rem' }}>{site.email} · {site.telephone}</p>
+    </div></div></section>
+  </>)
 }

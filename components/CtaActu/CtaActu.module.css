@@ -1,0 +1,41 @@
+.bloc {
+  display: grid;
+  gap: 1rem 1.5rem;
+  align-items: center;
+  margin-top: 2.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--bordure);
+  border-left: 8px solid var(--t);
+  background: var(--fond-doux);
+}
+
+@media (min-width: 700px) {
+  .bloc {
+    grid-template-columns: auto 1fr auto;
+  }
+}
+
+.icone {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  background: var(--t);
+  color: var(--ts);
+}
+
+.bloc h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.limite {
+  margin: 0.25rem 0 0;
+  color: var(--orange-fonce);
+  font-weight: 700;
+}
+
+.ferme {
+  font-weight: 700;
+  color: var(--texte-doux);
+}

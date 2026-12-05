@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { FiArrowRight } from 'react-icons/fi'
 import { imageParDefaut, images } from '@/data/images'
+import { typeDe, typesActu } from '@/data/types'
 import { formatDate } from '@/lib/format'
 import styles from './NewsCard.module.css'
 
@@ -21,7 +22,7 @@ export default function NewsCard({ actu, grande = false, actif = true }) {
           quality={90}
           sizes={grande ? '(min-width: 900px) 60vw, 100vw' : '(min-width: 900px) 33vw, 100vw'}
         />
-        <span className={`puce ${styles.categorie}`}>{actu.categorie}</span>
+        <span className={`puce ${styles.categorie}`}>{typesActu[typeDe(actu)].label}</span>
       </div>
 
       <div className={styles.texte}>

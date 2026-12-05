@@ -1,40 +1,25 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { FiMail, FiMapPin } from 'react-icons/fi'
-import LienAdmin from '@/components/LienAdmin/LienAdmin'
-import { navigation, site } from '@/data/site'
-import styles from './Footer.module.css'
-
+import { site } from '@/data/site'
 export default function Footer() {
+  const col = (t, l) => <div><h4>{t}</h4><ul>{l.map(([a, h]) => <li key={a}><Link href={h}>{a}</Link></li>)}</ul></div>
   return (
-    <footer className={styles.pied}>
-      <div className={`conteneur ${styles.colonnes}`}>
+    <footer className="pied"><div className="conteneur">
+      <div className="pied-grille">
         <div>
-          <Image src="/logo-emblem.png" alt="" width={110} height={79} className={styles.logo} />
-          <strong>{site.nomComplet}</strong>
-          <p>{site.section}</p>
+          <Image src="/logo-emblem.png" alt="Emblème de l’OIJD" width={90} height={65} />
+          <p style={{ marginTop: '1rem' }}>{site.nomComplet}, {site.section}. Siège : {site.adresse}.</p>
+          <p style={{ color: '#fff', fontWeight: 700 }}>Penser globalement. Agir localement.</p>
         </div>
-
-        <nav aria-label="Pied de page">
-          {navigation.map((l) => (
-            <Link key={l.href} href={l.href}>
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div>
-          <p className={styles.ligne}>
-            <FiMapPin aria-hidden="true" /> {site.ville}
-          </p>
-          <p className={styles.ligne}>
-            <FiMail aria-hidden="true" /> <a href={`mailto:${site.email}`}>{site.email}</a>
-          </p>
-          <p className={styles.note}>Site provisoire, en attendant la version définitive.</p>
-        </div>
+        {col('L’Organisation', [['Qui sommes-nous', '/organisation'], ['Gouvernance', '/gouvernance'], ['Départements', '/departements'], ['Événements', '/evenements']])}
+        {col('Agir', [['Programmes', '/programmes'], ['PED 2026-2027', '/ped'], ['Appels', '/appels-doffres'], ['Bénévolat', '/benevolat'], ['Adhérer', '/adhesion']])}
+        <div><h4>Contact</h4><ul>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+          <li><a href={`tel:${site.telephone.replace(/\s/g, '')}`}>{site.telephone}</a></li>
+          <li>Cocody Riviera Faya, Abidjan</li>
+          <li><Link href="/contact">Écrire à l’équipe</Link></li></ul></div>
       </div>
-
-      <LienAdmin />
-    </footer>
+      <p className="pied-bas">© 2026 OIJD-CIV · Association apolitique, non confessionnelle et à but non lucratif · Régie par l’Ordonnance N°2024-368 du 12 juin 2024</p>
+    </div></footer>
   )
 }
