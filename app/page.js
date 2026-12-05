@@ -1,12 +1,13 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import HeroImmersif from '@/components/HeroImmersif/HeroImmersif'
+import { Tuile } from '@/components/Immersif/Immersif'
 import { Cartes, Marquee, Stats, Titre } from '@/components/FxHero/FxHero'
 import { actualites } from '@/data/actualites'
 import { departements } from '@/data/departements'
 import { imageParDefaut, images } from '@/data/images'
 import { membres, bureaux } from '@/data/membres'
-import { axes, partenairesNet, ped, programmes, reseau, stats, tarifs, valeurs } from '@/data/netlify'
+import { accroche, axes, partenairesNet, ped, programmes, reseau, stats, tarifs, valeurs } from '@/data/netlify'
 import { site } from '@/data/site'
 import { typeDe, typesActu } from '@/data/types'
 import { formatDate } from '@/lib/format'
@@ -19,6 +20,8 @@ const slidesHero = [
   { src: '/images/rencontre-groupe.webp', titre: 'Une communauté engagée', legende: 'Des rencontres qui renforcent le réseau.' },
   { src: '/images/fabrique-diplomatie.webp', titre: 'La Fabrique Diplomatie', legende: 'Apprendre la diplomatie par la pratique.' },
 ]
+
+const photosDep = ['atelier-formation', 'conference-puissance', 'groupe-jeunes', 'simulation-diplomatique', 'rencontre-groupe', 'fabrique-diplomatie', 'semaine-zlecaf', 'signature-accord']
 
 export default function Accueil() {
   const presidents = membres.filter((m) => m.niveau === 'presidence')
@@ -82,21 +85,18 @@ export default function Accueil() {
         <div key={b.ville} className="fx-card" data-r style={{ '--d': `${i * 0.07}s` }}><span className="puce">{i ? 'Ambassade régionale' : 'Siège'}</span><h3>{b.ville}</h3><p>{i ? b.pays : b.role}</p></div>))}</div>
     </div></section>
 
-    <section className="fx-sec" style={{ paddingTop: 0 }}><div className="conteneur">
+    <section className="fx-sec fx-vert" style={{ margin: '0 .8rem' }}><div className="conteneur" style={{ paddingBlock: 'clamp(2.5rem,6vw,4.5rem)' }}>
       <Titre k="Notre structure">Des <em>départements</em> au service des membres</Titre>
-      <div data-r style={{ marginTop: '2rem' }}>{departements.map((d) => <Link key={d.id} href="/departements" className="fx-chip">{d.nom}</Link>)}</div>
+      <div className="rail">{departements.map((d, i) => (
+        <Tuile key={d.id} src={`/images/${photosDep[i % photosDep.length]}.webp`} badge={String(i + 1).padStart(2, '0')} titre={d.nom} texte={d.resume} href="/departements" />))}</div>
+      <div className="fx-cta"><Link href="/departements" className="bouton">Voir les départements →</Link></div>
     </div></section>
 
     <section className="fx-sec" style={{ paddingTop: 0 }}><div className="conteneur">
       <Titre k="À la une">Dernières <em>actualités</em></Titre>
-      <div className="fx-grid">{actualites.slice(0, 3).map((a, i) => {
+      <div className="tuiles">{actualites.slice(0, 3).map((a) => {
         const ph = images[a.image] || imageParDefaut
-        return (
-          <article key={a.id} className="fx-card" data-r style={{ '--d': `${i * 0.1}s` }}>
-            <Link href={`/actualites/${a.id}`} className="plein" aria-label={a.titre} />
-            <div className="img"><Image src={ph.src} alt={ph.alt} fill sizes="400px" /></div>
-            <span className="puce">{typesActu[typeDe(a)].label}</span><h3>{a.titre}</h3><p>{formatDate(a.date)}</p>
-          </article>)
+        return <Tuile key={a.id} href={`/actualites/${a.id}`} src={ph.src} alt={ph.alt} badge={typesActu[typeDe(a)].label} titre={a.titre} texte={formatDate(a.date)} visible />
       })}</div>
       <div className="fx-cta"><Link href="/actualites" className="bouton-contour">Toutes les actualités</Link></div>
     </div></section>
