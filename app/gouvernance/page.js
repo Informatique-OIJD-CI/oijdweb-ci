@@ -8,7 +8,7 @@ export default function Page() {
     <Stats items={[[2, 'Présidences'], [membres.length, 'Membres du bureau'], [bureaux.length, 'Implantations'], [40, 'De femmes aux postes, au minimum', '%']]} />
     {Object.entries(niveaux).map(([cle, nom]) => (
       <section key={cle} className="fx-sec" style={{ paddingBlock: '2rem' }}><div className="conteneur">
-        <h2 data-r style={{ fontSize: 'clamp(1.6rem,3.5vw,2.4rem)' }}>{nom}</h2>
+        <h2 data-r style={{ fontSize: 'clamp(1.3rem,2.6vw,1.8rem)' }}>{nom}</h2>
         <div className="fx-grid" style={{ gridTemplateColumns: 'repeat(auto-fill,minmax(230px,1fr))' }}>
           {membres.filter((m) => m.niveau === cle).map((m, i) => (
             <article key={m.id} className="fx-card" data-r style={{ '--d': `${(i % 4) * 0.08}s`, padding: 0, overflow: 'hidden' }}>
@@ -19,7 +19,7 @@ export default function Page() {
       </div></section>))}
     <section className="fx-sec"><div className="conteneur">
       <h2 data-r>Présence en <em>Côte d’Ivoire</em></h2>
-      <div data-r>{bureaux.map((b) => <span key={b.ville} className="fx-chip"><b style={{ color: '#fff' }}>{b.ville}</b> · {b.role.split(',')[0]}</span>)}</div>
+      <div data-r>{bureaux.map((b) => <span key={b.ville} className="fx-chip"><b>{b.ville}</b> · {b.role.split(',')[0]}</span>)}</div>
     </div></section>
   </>)
 }

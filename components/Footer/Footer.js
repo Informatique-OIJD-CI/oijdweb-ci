@@ -1,25 +1,32 @@
-import Image from 'next/image'
 import Link from 'next/link'
+import { FiLock } from 'react-icons/fi'
 import { site } from '@/data/site'
+
 export default function Footer() {
-  const col = (t, l) => <div><h4>{t}</h4><ul>{l.map(([a, h]) => <li key={a}><Link href={h}>{a}</Link></li>)}</ul></div>
+  const liens = [['Organisation', '/organisation'], ['Programmes', '/programmes'], ['PED 2026-2027', '/ped'], ['Actualités', '/actualites'], ['Appels', '/appels-doffres'], ['Contact', '/contact']]
   return (
-    <footer className="pied"><div className="conteneur">
-      <div className="pied-grille">
-        <div>
-          <Image src="/logo-emblem.png" alt="Emblème de l’OIJD" width={90} height={65} />
-          <p style={{ marginTop: '1rem' }}>{site.nomComplet}, {site.section}. Siège : {site.adresse}.</p>
-          <p style={{ color: '#fff', fontWeight: 700 }}>Penser globalement. Agir localement.</p>
+    <footer className="pied">
+      <div className="conteneur">
+        <span className="pied-kick">Penser globalement. Agir localement.</span>
+        <h2 className="pied-titre">Prêt à <em>agir</em> avec nous ?</h2>
+        <div className="fx-cta" style={{ marginTop: 0 }}>
+          <Link href="/adhesion" className="bouton">Adhérer à l’OIJD-CIV →</Link>
+          <Link href="/contact" className="btn-noir">Nous écrire</Link>
         </div>
-        {col('L’Organisation', [['Qui sommes-nous', '/organisation'], ['Gouvernance', '/gouvernance'], ['Départements', '/departements'], ['Événements', '/evenements']])}
-        {col('Agir', [['Programmes', '/programmes'], ['PED 2026-2027', '/ped'], ['Appels', '/appels-doffres'], ['Bénévolat', '/benevolat'], ['Adhérer', '/adhesion']])}
-        <div><h4>Contact</h4><ul>
-          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
-          <li><a href={`tel:${site.telephone.replace(/\s/g, '')}`}>{site.telephone}</a></li>
-          <li>Cocody Riviera Faya, Abidjan</li>
-          <li><Link href="/contact">Écrire à l’équipe</Link></li></ul></div>
+        <div className="pied-ligne">
+          <nav aria-label="Pied de page">{liens.map(([l, h]) => <Link key={h} href={h}>{l}</Link>)}</nav>
+          <address>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+            <a href={`tel:${site.telephone.replace(/\s/g, '')}`}>{site.telephone}</a>
+            <span>Cocody Riviera Faya, Abidjan</span>
+          </address>
+        </div>
       </div>
-      <p className="pied-bas">© 2026 OIJD-CIV · Association apolitique, non confessionnelle et à but non lucratif · Régie par l’Ordonnance N°2024-368 du 12 juin 2024</p>
-    </div></footer>
+      <div className="pied-mot" aria-hidden="true">OIJD</div>
+      <div className="pied-bas"><div className="conteneur" style={{ display: 'flex', flexWrap: 'wrap', gap: '.6rem 1.5rem', justifyContent: 'space-between', alignItems: 'center' }}>
+        <span>© 2026 OIJD-CIV · Association apolitique, non confessionnelle et à but non lucratif</span>
+        <Link href="/admin"><FiLock aria-hidden="true" /> Espace admin</Link>
+      </div></div>
+    </footer>
   )
 }

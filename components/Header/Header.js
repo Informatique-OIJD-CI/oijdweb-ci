@@ -17,7 +17,7 @@ export default function Header() {
         </Link>
         <nav aria-label="Navigation principale" className={`nav-links ${ouvert ? 'open' : ''}`}>
           {liens.map((l) => <Link key={l.href} href={l.href} onClick={() => setOuvert(false)}>{l.label}</Link>)}
-          <Link href="/adhesion" onClick={() => setOuvert(false)} style={{ color: '#ff7a00' }}>Adhérer</Link>
+          <Link href="/adhesion" onClick={() => setOuvert(false)} style={{ color: '#b85000' }}>Adhérer</Link>
         </nav>
         <Link href="/adhesion" className="nav-cta">Adhérer</Link>
         <button type="button" className="nav-burger" aria-expanded={ouvert} aria-label={ouvert ? 'Fermer le menu' : 'Ouvrir le menu'} onClick={() => setOuvert(!ouvert)}>

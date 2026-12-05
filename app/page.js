@@ -26,11 +26,11 @@ export default function Accueil() {
       <div className="fx-grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(300px,1fr))' }}>
         {presidents.map((m, i) => (
           <article key={m.id} className="fx-card" data-r style={{ '--d': `${i * 0.1}s`, padding: 0, overflow: 'hidden' }}>
-            <div style={{ position: 'relative', aspectRatio: '4/3.3' }}><Image src={m.photo} alt={m.nom} fill sizes="(min-width:900px) 40vw,100vw" style={{ objectFit: 'cover', objectPosition: 'top' }} /></div>
+            <div style={{ position: 'relative', aspectRatio: '4/2.7' }}><Image src={m.photo} alt={m.nom} fill sizes="(min-width:900px) 40vw,100vw" style={{ objectFit: 'cover', objectPosition: 'top' }} /></div>
             <div style={{ padding: '1.6rem' }}><span className="puce">{i ? 'Présidence de la Section CIV' : 'Présidence internationale'}</span><h3 style={{ marginTop: '.8rem' }}>{m.nom}</h3><p style={{ margin: 0 }}>{m.fonction}</p></div>
           </article>))}
       </div>
-      <p className="fx-lead" data-r style={{ marginTop: '2.5rem', fontSize: '1.6rem', color: '#fff' }}>« Passer d’une logique d’activités à une logique d’institution. »</p>
+      <p className="fx-lead" data-r style={{ marginTop: '2.5rem', fontSize: '1.3rem', color: '#06210f', fontWeight: 600 }}>« Passer d’une logique d’activités à une logique d’institution. »</p>
       <div className="fx-cta"><Link href="/gouvernance" className="bouton-contour">Rencontrer l’équipe dirigeante</Link></div>
     </div></section>
 
