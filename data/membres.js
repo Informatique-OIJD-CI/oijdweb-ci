@@ -27,7 +27,7 @@ export const membres = [
   },
   {
     id: "montherson-fredy-abolou",
-    nom: "Montherson Fredy Abolou",
+    nom: "Motherson Fredy Abolou",
     fonction: "Président de l'OIJD - Section Côte d'Ivoire",
     niveau: "presidence",
     photo: "/images/bureau/montherson-fredy-abolou.webp",

@@ -1,12 +1,14 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import HeroImmersif from '@/components/HeroImmersif/HeroImmersif'
+import Carte3D from '@/components/Carte3D/Carte3D'
 import { Tuile } from '@/components/Immersif/Immersif'
 import { Cartes, Marquee, Stats, Titre } from '@/components/FxHero/FxHero'
 import { actualites } from '@/data/actualites'
 import { departements } from '@/data/departements'
 import { imageParDefaut, images } from '@/data/images'
 import { membres, bureaux } from '@/data/membres'
+import { presidence } from '@/data/gouvernance'
 import { accroche, axes, partenairesNet, ped, programmes, reseau, stats, tarifs, valeurs } from '@/data/netlify'
 import { site } from '@/data/site'
 import { typeDe, typesActu } from '@/data/types'
@@ -23,6 +25,8 @@ const slidesHero = [
 
 const photosDep = ['atelier-formation', 'conference-puissance', 'groupe-jeunes', 'simulation-diplomatique', 'rencontre-groupe', 'fabrique-diplomatie', 'semaine-zlecaf', 'signature-accord']
 
+const statsPres = [[['7', 'Pays fondateurs'], ['2026-27', 'Vision PED'], ['Intl.', 'Présidence']], [['2025', 'Création'], ['4', 'Ambassades'], ['8', 'Départements']]]
+
 export default function Accueil() {
   const presidents = membres.filter((m) => m.niveau === 'presidence')
   return (<>
@@ -36,12 +40,12 @@ export default function Accueil() {
 
     <section className="fx-sec" style={{ paddingTop: 0 }}><div className="conteneur">
       <Titre k="La Présidence">Une vision, <em>deux échelles</em></Titre>
-      <div className="fx-grid" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(300px,1fr))' }}>
-        {presidents.map((m, i) => (
-          <article key={m.id} className="fx-card" data-r style={{ '--d': `${i * 0.1}s`, padding: 0, overflow: 'hidden' }}>
-            <div style={{ position: 'relative', aspectRatio: '4/2.7' }}><Image src={m.photo} alt={m.nom} fill sizes="(min-width:900px) 40vw,100vw" style={{ objectFit: 'cover', objectPosition: 'top' }} /></div>
-            <div style={{ padding: '1.6rem' }}><span className="puce">{i ? 'Présidence de la Section CIV' : 'Présidence internationale'}</span><h3 style={{ marginTop: '.8rem' }}>{m.nom}</h3><p style={{ margin: 0 }}>{m.fonction}</p></div>
-          </article>))}
+      <div className="duo">
+        {presidence.map((m, i) => (
+          <div key={m.slug} data-r style={{ '--d': `${i * 0.12}s` }}>
+            <Carte3D src={`/images/bureau/${m.slug}.webp`} nom={m.nom} badge={i ? 'Présidence de la Section CIV' : 'Présidence internationale'} role={m.role}
+              stats={statsPres[i]} dos={{ texte: m.texte, devise: m.devise }} />
+          </div>))}
       </div>
       <p className="fx-lead" data-r style={{ marginTop: '2.5rem', fontSize: '1.3rem', color: '#06210f', fontWeight: 600 }}>« Passer d’une logique d’activités à une logique d’institution. »</p>
       <div className="fx-cta"><Link href="/gouvernance" className="bouton-contour">Rencontrer l’équipe dirigeante</Link></div>

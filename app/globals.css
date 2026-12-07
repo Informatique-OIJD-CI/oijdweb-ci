@@ -276,3 +276,68 @@ a.fx-chip{text-decoration:none}a.fx-chip:hover{border-color:var(--orange);backgr
   .pied-ligne nav a{font-size:.78rem;padding:.3rem .7rem}.pied-ligne address{font-size:.82rem}.pied-mot{font-size:23vw;margin-top:.8rem}
   .pied-bas{font-size:.72rem}
 }
+
+/* ===== Carte 3D (présidents) ===== */
+.c3d{perspective:1100px;max-width:460px;width:100%;margin-inline:auto}
+.c3d-in{--rx:0;--ry:0;--px:0;--py:0;--gx:50%;--gy:30%;position:relative;padding:10px;border-radius:34px;background:linear-gradient(135deg,#ff7a00 0%,#009a44 70%);transform-style:preserve-3d;transform:rotateX(calc(var(--rx)*1deg)) rotateY(calc(var(--ry)*1deg));transition:transform .12s ease-out,box-shadow .3s;box-shadow:0 50px 70px -36px rgba(0,60,28,.75),0 0 0 1px rgba(255,255,255,.4) inset}
+.c3d-in.repos{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.c3d-photo{position:relative;aspect-ratio:4/4.5;border-radius:25px;overflow:hidden;transform:translateZ(24px);background:#00692f}
+.c3d-photo img{object-fit:cover;transform:scale(1.1) translate(calc(var(--px)*1px),calc(var(--py)*1px));transition:transform .12s ease-out}
+.c3d-lueur{position:absolute;inset:0;background:radial-gradient(circle at var(--gx) var(--gy),rgba(255,255,255,.4),transparent 55%);mix-blend-mode:overlay;pointer-events:none}
+.c3d-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,60,28,.55),transparent 45%)}
+.c3d-badge{position:absolute;top:26px;left:26px;transform:translateZ(80px);background:#ff7a00;color:#1a0d00;font-weight:800;font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;padding:.4rem .9rem;border-radius:999px;box-shadow:0 14px 26px -12px rgba(0,0,0,.6)}
+.c3d-plaque{position:absolute;left:28px;right:28px;bottom:28px;transform:translateZ(60px);background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-radius:18px;padding:.9rem 1.1rem;box-shadow:0 22px 40px -20px rgba(0,40,18,.7)}
+.c3d-plaque h3{font-size:1.2rem;margin:0 0 .15rem;color:#06210f}.c3d-plaque p{margin:0;font-size:.82rem;color:#4d5f54;line-height:1.35}
+.c3d-sceau{position:absolute;top:24px;right:26px;transform:translateZ(50px);width:46px;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2rem;margin-top:2.5rem}
+.duo p.devise{margin-top:1.4rem}
+@media(max-width:700px){.c3d-badge{top:18px;left:18px;font-size:.6rem}.c3d-plaque{left:18px;right:18px;bottom:18px;padding:.7rem .9rem}.c3d-plaque h3{font-size:1rem}.c3d-sceau{width:36px;top:16px;right:18px}.duo{gap:1.4rem;margin-top:1.4rem}}
+@media(prefers-reduced-motion:reduce){.c3d-in{transform:none!important}}
+
+/* ===== Carte officielle : holo, statistiques, verso ===== */
+.c3d-flip{position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.c3d-flip.retourne{transform:rotateY(180deg)}
+.c3d-face,.c3d-face *,.c3d-dos{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.c3d-face{position:relative;transform-style:preserve-3d}
+.c3d-holo{position:absolute;inset:0;background:conic-gradient(from calc(var(--ry)*12deg + 100deg) at var(--gx) var(--gy),#ff7a00,#ffe14d,#27d36b,#2ec5ff,#b46bff,#ff7a00),repeating-linear-gradient(115deg,rgba(255,255,255,.22) 0 2px,transparent 2px 9px);background-blend-mode:overlay;mix-blend-mode:color-dodge;opacity:0;transition:opacity .4s;pointer-events:none}
+.c3d:hover .c3d-holo{opacity:.3}
+.c3d-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;list-style:none;margin:.7rem 0 0;padding:.6rem 0 0;border-top:1px solid #dfe9e2}
+.c3d-stats li{display:grid;line-height:1.15;text-align:center}.c3d-stats b{font-family:var(--police-titre),sans-serif;font-size:1.05rem;color:#009a44}.c3d-stats span{font-size:.62rem;color:#4d5f54;text-transform:uppercase;letter-spacing:.05em}
+.c3d-dos{position:absolute;inset:0;transform:rotateY(180deg);display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:.7rem;padding:2rem 1.8rem;border-radius:25px;color:#fff;background:radial-gradient(70% 60% at 100% 0,rgba(255,122,0,.45),transparent 70%),linear-gradient(145deg,#009a44,#00692f)}
+.c3d-dos h3{color:#fff;font-size:1.35rem;margin:0}.c3d-dos p{color:#e8f6ed;font-size:.92rem;margin:0}.c3d-dos q{display:block;border-left:3px solid #ff7a00;padding-left:.8rem;font-weight:700;font-size:1rem;quotes:none}
+.c3d-tourne{display:flex;align-items:center;gap:.5rem;margin:.7rem auto -.1rem;border:0;background:rgba(255,255,255,.92);color:#06210f;font:inherit;font-weight:700;font-size:.78rem;padding:.45rem 1rem;border-radius:999px;cursor:pointer;transform:translateZ(30px);transition:.25s}
+.c3d-tourne:hover{background:#ff7a00}
+@media(max-width:700px){.c3d-stats b{font-size:.9rem}.c3d-stats span{font-size:.55rem}.c3d-dos{padding:1.3rem 1.2rem}}
+
+/* ===== Vitrine 3D de l'équipe ===== */
+.c3s{margin-top:2rem;outline:0}
+.c3s-scene{position:relative;height:clamp(380px,48vw,470px);perspective:1500px;touch-action:pan-y;user-select:none}
+.c3s-card{position:absolute;left:50%;top:0;width:clamp(210px,24vw,270px);margin-left:calc(clamp(210px,24vw,270px)/-2);aspect-ratio:3/4.1;padding:7px;border:0;border-radius:26px;cursor:pointer;background:linear-gradient(135deg,#ff7a00,#fff 40%,#009a44);transform:translateX(calc(var(--d)*62%)) translateZ(calc(var(--ab)*-170px)) rotateY(calc(var(--d)*-28deg));opacity:calc(1 - var(--ab)*.22);filter:brightness(calc(1 - var(--ab)*.16));transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .6s,filter .6s;box-shadow:0 40px 60px -34px rgba(0,40,18,.8);font:inherit;text-align:left;display:block}
+.c3s-card.actif{background:linear-gradient(135deg,#ff7a00,#ffd9b0 40%,#009a44);box-shadow:0 50px 70px -30px rgba(0,40,18,.9),0 0 0 2px #fff}
+.c3s-card.loin{opacity:0;pointer-events:none}
+.c3s-photo{position:relative;display:grid;place-items:center;width:100%;height:100%;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#009a44,#00692f)}
+.c3s-photo img{object-fit:cover;object-position:top}.c3s-photo b{font-family:var(--police-titre),sans-serif;font-size:3.4rem;color:#fff}
+.c3s-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,50,22,.9) 0%,transparent 48%)}
+.c3s-holo{position:absolute;inset:0;z-index:1;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,rgba(255,200,120,.35) 52%,transparent 66%);mix-blend-mode:overlay;opacity:0;background-size:250% 100%;background-position:130% 0}
+.c3s-card.actif .c3s-holo{opacity:1;animation:c3s-brille 3.2s ease-in-out infinite}
+@keyframes c3s-brille{to{background-position:-30% 0}}
+.c3s-plaque{position:absolute;left:16px;right:16px;bottom:16px;z-index:2;display:grid;gap:.15rem;color:#fff}
+.c3s-plaque strong{font-family:var(--police-titre),sans-serif;font-size:1.05rem;line-height:1.15}.c3s-plaque small{font-size:.7rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#ffb066}
+.c3s-ctrl{display:flex;align-items:center;justify-content:center;gap:1rem;margin-top:1rem;color:#fff;font-weight:700;letter-spacing:.14em}
+.c3s-ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.14);color:#fff;font-size:1.1rem;cursor:pointer;display:grid;place-items:center;transition:.25s}
+.c3s-ctrl button:hover{background:#ff7a00;border-color:#ff7a00;color:#1a0d00}
+.c3s-legende{max-width:640px;margin:1.4rem auto 0;text-align:center;color:#fff;animation:hero-in .6s both}
+.c3s-legende h3{color:#fff;font-size:clamp(1.3rem,2.6vw,1.8rem);margin:.3rem 0}.c3s-legende p{color:#e8f6ed;margin:.2rem auto;font-size:.95rem}.c3s-legende strong{color:#fff}
+@media(max-width:700px){.c3s-card{transform:translateX(calc(var(--d)*58%)) translateZ(calc(var(--ab)*-130px)) rotateY(calc(var(--d)*-24deg))}.c3s-photo b{font-size:2.4rem}}
+/* ===== Formulaires sur carte qui se retourne ===== */
+.flip-onglets{display:inline-flex;gap:.3rem;padding:.3rem;border-radius:999px;background:#fff;border:1px solid var(--trait);box-shadow:0 12px 30px -20px rgba(0,60,28,.5);margin-bottom:1.4rem}
+.flip-onglets button{border:0;background:none;font:inherit;font-weight:700;font-size:.9rem;color:var(--ink);padding:.6rem 1.3rem;border-radius:999px;cursor:pointer;transition:.3s}
+.flip-onglets button.on{background:#ff7a00;color:#1a0d00}
+.flip-scene{position:relative;perspective:1700px}
+.flip-scene::before,.flip-scene::after{content:"";position:absolute;inset:16px -8px -16px;border-radius:30px;background:linear-gradient(135deg,#ff7a00,#009a44);opacity:.2;transform:translateZ(-60px) rotate(1.6deg);z-index:-1}
+.flip-scene::after{transform:translateZ(-110px) rotate(-1.8deg);opacity:.12}
+.flip-card{display:grid;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.2,.8,.2,1)}
+.flip-card.retourne{transform:rotateY(180deg)}
+.flip-face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip-face.dos{transform:rotateY(180deg)}
+@media(max-width:700px){.flip-onglets button{padding:.5rem .9rem;font-size:.8rem}.flip-scene::before,.flip-scene::after{display:none}}

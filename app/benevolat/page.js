@@ -11,7 +11,7 @@ export default function Page() {
     <section className="fx-sec"><div className="conteneur">
       <div className="fx-grid" style={{ marginTop: 0 }}>{missionsBenevolat.map((m, i) => { const ph = images[m.image] || imageParDefaut; return (
         <article key={m.id} className="fx-card" data-r style={{ '--d': `${(i % 3) * 0.08}s` }}><div className="img"><Image src={ph.src} alt={ph.alt} fill sizes="400px" /></div><h3>{m.titre}</h3><p>{m.detail}</p></article>) })}</div>
-      <div className="fx-card" data-r style={{ marginTop: '3rem', maxWidth: 820 }}><h2 style={{ fontSize: '1.6rem' }}>Proposer mon aide</h2><Formulaire type="benevolat" /></div>
+      <div data-r style={{ marginTop: '3rem', maxWidth: 1040 }}><Formulaire type="benevolat" split /></div>
     </div></section>
   </>)
 }

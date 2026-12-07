@@ -12,6 +12,6 @@ export default async function Page({ params }) {
   const t = typesActu[typeDe(a)]
   return (<>
     <FxHero tag={t.label} titre={t.titreFormulaire} texte={a.titre} />
-    <section className="fx-sec" style={{ paddingTop: 0 }}><div className="conteneur" style={{ maxWidth: 760 }}><div className="fx-card"><Formulaire type={t.formulaire} actualite={a.id} /></div></div></section>
+    <section className="fx-sec" style={{ paddingTop: 0 }}><div className="conteneur" style={{ maxWidth: 760 }}><div><Formulaire type={t.formulaire} actualite={a.id} /></div></div></section>
   </>)
 }

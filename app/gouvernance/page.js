@@ -1,11 +1,15 @@
 import FxHero, { Titre } from '@/components/FxHero/FxHero'
-import { Portrait } from '@/components/Immersif/Immersif'
+import Carte3D from '@/components/Carte3D/Carte3D'
+import Carrousel3D from '@/components/Carrousel3D/Carrousel3D'
+import { Portrait, photoBureau } from '@/components/Immersif/Immersif'
 import { directions, organes, presidence, secretariat, vps } from '@/data/gouvernance'
 export const metadata = { title: 'Gouvernance' }
 
 const Noeud = ({ m, p1 }) => (
   <div className={`org-nd ${p1 ? 'p1' : ''}`}><Portrait slug={m.slug} nom={m.nom} /><b>{m.nom}</b><small>{m.badge}</small></div>
 )
+
+const equipe = [...vps, ...secretariat, ...directions].map((m) => ({ nom: m.nom, badge: m.badge, role: m.role || '', texte: m.texte, src: photoBureau(m.slug) }))
 
 export default function Page() {
   return (<>
@@ -14,34 +18,15 @@ export default function Page() {
     <section className="fx-sec" id="presidence" style={{ paddingTop: 0 }}><div className="conteneur">
       {presidence.map((m) => (
         <article key={m.slug} className="pres" data-r>
-          <Portrait slug={m.slug} nom={m.nom} />
+          <Carte3D src={`/images/bureau/${m.slug}.webp`} nom={m.nom} badge={m.badge} role={m.role} stats={m.slug.startsWith('abdoul') ? [['7', 'Pays fondateurs'], ['2026-27', 'Vision PED'], ['Intl.', 'Présidence']] : [['2025', 'Création'], ['4', 'Ambassades'], ['8', 'Départements']]} />
           <div><span className="badge-o">{m.badge}</span><h2>{m.nom}</h2><p><strong>{m.role}</strong></p><p>{m.texte}</p>{m.devise ? <p className="devise">{m.devise}</p> : null}</div>
         </article>))}
     </div></section>
 
     <section className="fx-sec fx-vert" id="bureau"><div className="conteneur" style={{ paddingBlock: 'clamp(2.5rem,6vw,4.5rem)' }}>
-      <Titre k="Bureau exécutif national">Les trois <em>Vice-Présidents</em></Titre>
-      <p className="fx-lead" data-r style={{ marginTop: '1rem' }}>Chacun porte un domaine de l’organisation et assure, dans l’ordre, la continuité de la Présidence.</p>
-      <div className="membres">{vps.map((m, i) => (
-        <article key={m.slug} className="membre" data-r style={{ '--d': `${i * 0.1}s`, color: '#06210f' }}>
-          <Portrait slug={m.slug} nom={m.nom} /><span className="badge-o">{m.badge}</span><h3>{m.nom}</h3><p><strong>{m.role}</strong></p><p>{m.texte}</p>
-        </article>))}</div>
-    </div></section>
-
-    <section className="fx-sec"><div className="conteneur">
-      <Titre k="Secrétariat & contrôle">Coordonner et <em>contrôler</em></Titre>
-      <div className="membres" style={{ gridTemplateColumns: 'repeat(auto-fit,minmax(300px,1fr))' }}>{secretariat.map((m, i) => (
-        <article key={m.slug} className="membre" data-r style={{ '--d': `${i * 0.1}s` }}>
-          <Portrait slug={m.slug} nom={m.nom} className="" /><span className="badge-o">{m.badge}</span><h3>{m.nom}</h3><p><strong>{m.role}</strong></p><p>{m.texte}</p>
-        </article>))}</div>
-    </div></section>
-
-    <section className="fx-sec" id="directions" style={{ paddingTop: 0 }}><div className="conteneur">
-      <Titre k="Départements fonctionnels">Les <em>directions</em></Titre>
-      <div className="membres" style={{ gridTemplateColumns: 'repeat(auto-fill,minmax(210px,1fr))' }}>{directions.map((m, i) => (
-        <article key={m.slug} className="membre petit" data-r style={{ '--d': `${(i % 4) * 0.08}s` }}>
-          <Portrait slug={m.slug} nom={m.nom} /><span className="badge-o">{m.badge}</span><h3>{m.nom}</h3><p>{m.texte}</p>
-        </article>))}</div>
+      <Titre k="Bureau exécutif national">Les visages de <em>l’équipe</em></Titre>
+      <p className="fx-lead" data-r style={{ marginTop: '1rem' }}>Vice-Présidents, Secrétariat, Commissariat et directions : faites défiler pour découvrir chaque responsable.</p>
+      <Carrousel3D items={equipe} />
     </div></section>
 
     <section className="fx-sec" id="organigramme" style={{ paddingTop: 0 }}><div className="conteneur">

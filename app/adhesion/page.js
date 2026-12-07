@@ -11,7 +11,7 @@ export default function Page() {
         {tarifs.map(([p, u, l]) => <div key={l} data-r style={{ marginBottom: '2rem' }}><div className="fx-price">{p}<small>{u}</small></div><p>{l}</p></div>)}
         <p data-r>Une question ? <a href={`mailto:${site.email}`}>{site.email}</a> · {site.telephone}</p>
       </div>
-      <div className="fx-card" data-r><Formulaire type="adhesion" /></div>
+      <div data-r><Formulaire type="adhesion" /></div>
     </div></section>
   </>)
 }

@@ -9,17 +9,7 @@ export function Portrait({ slug, nom, className = '' }) {
   const ini = nom.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('')
   return (
     <div className={`portrait ${className}`}>
-      {ok ? (
-  <Image
-    src={`/images/bureau/${slug}.webp`}
-    alt={nom}
-    fill
-    sizes="(min-width:900px) 360px,80vw"
-    loading={slug === 'abdoul-amid-gnelbin' ? 'eager' : 'lazy'}
-  />
-) : (
-  <span aria-label={nom}>{ini}</span>
-)}
+      {ok ? <Image src={`/images/bureau/${slug}.webp`} alt={nom} fill sizes="(min-width:900px) 360px,80vw" /> : <span aria-label={nom}>{ini}</span>}
     </div>
   )
 }
@@ -34,4 +24,9 @@ export function Tuile({ src, alt = '', badge, titre, texte, extra, href, large, 
       <div><h3>{titre}</h3>{texte ? <p>{texte}</p> : null}{extra}</div>
     </Tag>
   )
+}
+
+// Chemin de la photo d'un membre si le fichier existe, sinon null.
+export function photoBureau(slug) {
+  return fs.existsSync(path.join(process.cwd(), 'public', 'images', 'bureau', `${slug}.webp`)) ? `/images/bureau/${slug}.webp` : null
 }
